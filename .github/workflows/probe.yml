@@ -4,8 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       urls:
-        description: "공백으로 구분한 주소"
-        required: true
+        description: "공백으로 구분한 주소(비우면 건너뜀)"
+        required: false
+        default: ""
+      fallback_ids:
+        description: "예비 경로를 시험할 출처 id(공백 구분, 비우면 건너뜀)"
+        required: false
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -20,4 +25,7 @@ jobs:
       - run: pip install -r crawler/requirements.txt
       - env:
           URLS: ${{ github.event.inputs.urls }}
-        run: python crawler/tools/probe_links.py $URLS
+          FB: ${{ github.event.inputs.fallback_ids }}
+        run: |
+          if [ -n "$URLS" ]; then python crawler/tools/probe_links.py $URLS; fi
+          if [ -n "$FB" ]; then python crawler/tools/probe_fallback.py $FB; fi
