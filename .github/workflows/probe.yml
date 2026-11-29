@@ -1,0 +1,23 @@
+# 진단(수동 실행만): 목록 페이지의 쪽 이동 단서·기관 선택값을 로그에 출력한다(저장·커밋 없음). B-15 잔여 실측용.
+name: probe
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "공백으로 구분한 주소"
+        required: true
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r crawler/requirements.txt
+      - env:
+          URLS: ${{ github.event.inputs.urls }}
+        run: python crawler/tools/probe_links.py $URLS
