@@ -7,6 +7,10 @@ on:
         description: "공백으로 구분한 주소(비우면 건너뜀)"
         required: false
         default: ""
+      sources_file:
+        description: "후보 출처 yaml 경로(비우면 건너뜀)"
+        required: false
+        default: ""
       fallback_ids:
         description: "예비 경로를 시험할 출처 id(공백 구분, 비우면 건너뜀)"
         required: false
@@ -26,6 +30,8 @@ jobs:
       - env:
           URLS: ${{ github.event.inputs.urls }}
           FB: ${{ github.event.inputs.fallback_ids }}
+          SF: ${{ github.event.inputs.sources_file }}
         run: |
           if [ -n "$URLS" ]; then python crawler/tools/probe_links.py $URLS; fi
           if [ -n "$FB" ]; then python crawler/tools/probe_fallback.py $FB; fi
+          if [ -n "$SF" ]; then python crawler/tools/probe_sources.py "$SF"; fi

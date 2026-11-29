@@ -1,0 +1,11 @@
+# 72행 교육청 어댑터 1차 후보(크롤링대상목록 v1.1 1-1절). 진단 뒤 통과한 것만 sources.yaml로 옮긴다.
+- {id: sen-press, org_id: sen, board_id: press, org: 서울특별시교육청, board: 보도자료, type: html, url: "https://enews.sen.go.kr/news/list.do?step1=3&step2=1", keywords: A, category_default: policy}
+- {id: sen-notice, org_id: sen, board_id: notice, org: 서울특별시교육청, board: 공지사항, type: html, url: "https://www.sen.go.kr/user/bbs/BD_selectBbsList.do?q_bbsSn=1100", keywords: A, category_default: policy}
+- {id: pen-press, org_id: pen, board_id: press, org: 부산광역시교육청, board: 보도자료, type: html, url: "https://www.pen.go.kr/main/na/ntt/selectNttList.do?mi=30397&bbsId=2286", keywords: A, category_default: policy}
+- {id: pen-notice, org_id: pen, board_id: notice, org: 부산광역시교육청, board: 공지사항, type: html, url: "https://www.pen.go.kr/main/na/ntt/selectNttList.do?mi=31659&bbsId=2282", keywords: A, category_default: policy}
+- {id: ice-press, org_id: ice, board_id: press, org: 인천광역시교육청, board: 보도자료, type: html, url: "https://www.ice.go.kr/ice/na/ntt/selectNttList.do?mi=10904&bbsId=1519", keywords: A, category_default: policy}
+- {id: goe-press, org_id: goe, board_id: press, org: 경기도교육청, board: 보도자료, type: html, url: "https://www.goe.go.kr/goe/na/ntt/selectNttList.do?mi=10102&bbsId=1922", keywords: A, category_default: policy}
+- {id: goe-notice, org_id: goe, board_id: notice, org: 경기도교육청, board: 공지사항, type: html, url: "https://www.goe.go.kr/goe/na/ntt/selectNttList.do?mi=10100&bbsId=2012", keywords: A, category_default: policy}
+- {id: gen-home, org_id: gen, board_id: home, org: 광주광역시교육청, board: 첫 화면(접속 재판정), type: html, url: "https://www.gen.go.kr/", keywords: A, category_default: policy}
+- {id: use-home, org_id: use, board_id: home, org: 울산광역시교육청, board: 첫 화면(접속 재판정), type: html, url: "https://www.use.go.kr/", keywords: A, category_default: policy}
+- {id: sje-home, org_id: sje, board_id: home, org: 세종특별자치시교육청, board: 첫 화면(접속 재판정), type: html, url: "https://www.sje.go.kr/", keywords: A, category_default: policy}
