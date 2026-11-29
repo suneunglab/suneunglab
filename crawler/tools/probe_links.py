@@ -32,6 +32,8 @@ def main(urls):
         print(" page_candidates:", cand[:12])
         print(" selects:", sorted(set(SEL_RE.findall(html)))[:15])
         print(" moe_options:", OPT_RE.findall(html)[:5])
+        ctx = [html[max(0, m.start() - 120):m.end() + 40].replace("\n", " ") for m in re.finditer("교육부", html)][:6]
+        print(" moe_context:", ctx)
 
 
 if __name__ == "__main__":
