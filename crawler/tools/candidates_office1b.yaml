@@ -1,0 +1,4 @@
+# 72행 재진단: 상세 주소 형식(경기)·목록 0건 원인(인천)
+- {id: goe-press, org_id: goe, board_id: press, org: 경기도교육청, board: 보도자료, type: html, url: "https://www.goe.go.kr/goe/na/ntt/selectNttList.do?mi=10102&bbsId=1922", keywords: A, category_default: policy, show_raw: true}
+- {id: ice-press, org_id: ice, board_id: press, org: 인천광역시교육청, board: 보도자료, type: html, url: "https://www.ice.go.kr/ice/na/ntt/selectNttList.do?mi=10904&bbsId=1519", keywords: A, category_default: policy, show_raw: true}
+- {id: ice-exam, org_id: ice, board_id: exam, org: 인천광역시교육청, board: 학력평가자료, type: html, url: "https://www.ice.go.kr/ice/na/ntt/selectNttList.do?mi=10910&bbsId=1703", keywords: null, category_default: mock, show_raw: true}

@@ -23,3 +23,9 @@ for src in yaml.safe_load(open(sys.argv[1], encoding="utf-8")):
     dated = sum(1 for _, _, d in rows if extract.norm_date(d or ""))
     hrefs = [h for _, h, _ in rows[:2]]
     print(f" mode={meta} rows={len(rows)} dated={dated} keyword_pass={kw} sample_href={hrefs}")
+    if src.get("show_raw"):   # 상세 주소가 JS일 때 onclick 형식 확인용(제목은 출력하지 않음)
+        html, _ = net.fetch(s, src["url"], ()); raw, _ = extract.extract(html or "", src)
+        print(" raw_onclick:", [r[3] for r in raw[:2]], " raw_href:", [r[1] for r in raw[:2]])
+        import re
+        print(" data_attrs:", list(dict.fromkeys(re.findall(r'data-[a-z]+="[^"]{1,30}"', html or "")))[:8])
+        print(" js_calls:", list(dict.fromkeys(re.findall(r"(?:fn|go)[A-Za-z]*\([^)]{0,60}\)", html or "")))[:8])
