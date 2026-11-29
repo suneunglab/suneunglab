@@ -98,7 +98,7 @@ def main():
     # 운영 설정 8곳: org_id·board_id가 스키마 형식에 맞는지
     import re
     cfg = yaml.safe_load(open(os.path.join(ROOT, "sources.yaml"), encoding="utf-8"))
-    assert len(cfg) == 8 and all(re.fullmatch(r"[a-z0-9-]+", c["org_id"]) and re.fullmatch(r"[a-z0-9-]+", c["board_id"]) for c in cfg)
+    assert len(cfg) >= 8 and len({c["id"] for c in cfg}) == len(cfg) and all(re.fullmatch(r"[a-z0-9-]+", c["org_id"]) and re.fullmatch(r"[a-z0-9-]+", c["board_id"]) for c in cfg)
     srv.shutdown(); print("ALL PASS — 5경우·이어 쓰기·수정 감지·3일 [주의]·복구·공개 차단·스키마")
 
 
