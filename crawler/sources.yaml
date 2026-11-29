@@ -18,3 +18,9 @@
    strip_title: ["\\s*작성일\\s*:.*$", "^\\[(수시모집|정시모집|공통)\\]\\s*"]}
 - {id: ice-exam, org_id: ice, board_id: exam, org: 인천광역시교육청, board: 학력평가자료, type: html, url: "https://www.ice.go.kr/ice/na/ntt/selectNttList.do?mi=10910&bbsId=1703", keywords: null, category_default: mock, enabled: true}
 - {id: gne-notice, org_id: gne, board_id: notice, org: 경상남도교육청, board: 공지사항, type: html, url: "https://www.gne.go.kr/user/bbs/BD_selectBbsList.do?q_bbsSn=1256", keywords: A, category_default: policy, enabled: true}
+# 72행 교육청 어댑터 1차(2026-11-29 앞당김, Actions 진단 probe.yml): 서울 보도자료·공지, 경기 보도자료·공지 추가.
+# 부산(pen)은 robots.txt를 SSL 오류로 못 읽어 수집하지 않음(C2) · 광주·울산·세종은 접속 실패 · 대전 차단 · 대구 검색 봇 금지 취지 존중 → 국내 IP 재판정(B-18·B-19) 또는 링크 안내.
+- {id: sen-press, org_id: sen, board_id: press, org: 서울특별시교육청, board: 보도자료, type: html, url: "https://enews.sen.go.kr/news/list.do?step1=3&step2=1", keywords: A, category_default: policy, enabled: true}
+- {id: sen-notice, org_id: sen, board_id: notice, org: 서울특별시교육청, board: 공지사항, type: html, url: "https://www.sen.go.kr/user/bbs/BD_selectBbsList.do?q_bbsSn=1100", keywords: A, category_default: policy, enabled: true}
+- {id: goe-press, org_id: goe, board_id: press, org: 경기도교육청, board: 보도자료, type: html, url: "https://www.goe.go.kr/goe/na/ntt/selectNttList.do?mi=10102&bbsId=1922", keywords: A, category_default: policy, enabled: true}   # 상세 링크 JS → 목록 주소(K-7)
+- {id: goe-notice, org_id: goe, board_id: notice, org: 경기도교육청, board: 공지사항, type: html, url: "https://www.goe.go.kr/goe/na/ntt/selectNttList.do?mi=10100&bbsId=2012", keywords: A, category_default: policy, enabled: true}   # 상세 링크 JS → 목록 주소(K-7)
