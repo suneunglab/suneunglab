@@ -11,6 +11,10 @@ on:
         description: "후보 출처 yaml 경로(비우면 건너뜀)"
         required: false
         default: ""
+      menu_urls:
+        description: "첫 화면 주소(메뉴 링크만 출력, 비우면 건너뜀)"
+        required: false
+        default: ""
       fallback_ids:
         description: "예비 경로를 시험할 출처 id(공백 구분, 비우면 건너뜀)"
         required: false
@@ -31,7 +35,9 @@ jobs:
           URLS: ${{ github.event.inputs.urls }}
           FB: ${{ github.event.inputs.fallback_ids }}
           SF: ${{ github.event.inputs.sources_file }}
+          MU: ${{ github.event.inputs.menu_urls }}
         run: |
           if [ -n "$URLS" ]; then python crawler/tools/probe_links.py $URLS; fi
           if [ -n "$FB" ]; then python crawler/tools/probe_fallback.py $FB; fi
+          if [ -n "$MU" ]; then python crawler/tools/probe_menu.py $MU; fi
           if [ -n "$SF" ]; then python crawler/tools/probe_sources.py "$SF"; fi
