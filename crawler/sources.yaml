@@ -24,3 +24,7 @@
 - {id: sen-notice, org_id: sen, board_id: notice, org: 서울특별시교육청, board: 공지사항, type: html, url: "https://www.sen.go.kr/user/bbs/BD_selectBbsList.do?q_bbsSn=1100", keywords: A, category_default: policy, enabled: true}
 - {id: goe-press, org_id: goe, board_id: press, org: 경기도교육청, board: 보도자료, type: html, url: "https://www.goe.go.kr/goe/na/ntt/selectNttList.do?mi=10102&bbsId=1922", keywords: A, category_default: policy, enabled: true}   # 상세 링크 JS → 목록 주소(K-7)
 - {id: goe-notice, org_id: goe, board_id: notice, org: 경기도교육청, board: 공지사항, type: html, url: "https://www.goe.go.kr/goe/na/ntt/selectNttList.do?mi=10100&bbsId=2012", keywords: A, category_default: policy, enabled: true}   # 상세 링크 JS → 목록 주소(K-7)
+# 73행 교육청 어댑터 2차(2026-11-30 앞당김, Actions 진단): 부산 보도자료·공지 추가(1차 SSL 오류 해소). 충남·제주 robots 차단, 강원(SSL)·전남·광주·울산·세종(접속 실패)은
+# 미국 IP에서 판정 불가 → 국내 IP 재판정 또는 링크 안내(결정 24와 같은 처리). 충북은 허용이나 게시판 주소 미확인(첫 화면 JS 이동), 경북·전북 검색 봇 금지 취지 존중 제외, 경남은 공지(기존)만.
+- {id: pen-press, org_id: pen, board_id: press, org: 부산광역시교육청, board: 보도자료, type: html, url: "https://www.pen.go.kr/main/na/ntt/selectNttList.do?mi=30397&bbsId=2286", keywords: A, category_default: policy, enabled: true}   # 11/30 재판정: robots ok(1차 SSL 오류 해소), 상세 링크 JS → 목록 주소(K-7)
+- {id: pen-notice, org_id: pen, board_id: notice, org: 부산광역시교육청, board: 공지사항, type: html, url: "https://www.pen.go.kr/main/na/ntt/selectNttList.do?mi=31659&bbsId=2282", keywords: A, category_default: policy, enabled: true}   # 11/30 재판정, 상세 링크 JS → 목록 주소(K-7)
