@@ -52,6 +52,7 @@ python crawler/tests/test_core.py && python crawler/tests/test_adapters.py   # �
 - 공개 결과 `data/notices/`만 이 저장소에 커밋한다(커밋 전 검사 통과 필수).
 - 상태 파일은 비공개 저장소 `suneunglab/suneunglab-crawler-test`의 `crawler-state/`에 커밋한다. 저장소 Secrets에 `PRIVATE_REPO_TOKEN`(그 저장소 하나만, Contents 읽기·쓰기)이 있어야 한다. 없으면 상태를 임시 폴더에만 두고 경고를 남긴다(공지 수집은 되지만 연속 실패 감지·예비 경로 전환이 꺼진다).
 - 워크플로는 예약·수동 실행만 받는다(풀 리퀘스트로는 돌지 않으므로 Secrets가 외부 코드에 노출되지 않는다).
+- 2026-11-30 교육청 2차(73행): 부산 보도자료·공지 추가(1차 SSL 오류 해소, 첫 수동 실행 공지 6건). 충남·제주는 robots 차단, 강원(SSL)·전남·광주·울산·세종은 미국 IP에서 접속 실패, 충북은 허용이나 첫 화면이 JS 이동이라 게시판 주소 미확인, 경북·전북은 검색 봇 금지 취지 존중으로 제외. 진단 `probe_menu.py`(첫 화면 메뉴 링크만 출력, probe.yml 입력 `menu_urls`). 수동 실행 입력 `only`는 쉼표로 구분(`pen-press,pen-notice`).
 - 진단(수동 실행 전용 `.github/workflows/probe.yml`): `crawler/tools/probe_links.py`(쪽 이동 단서), `probe_fallback.py`(예비 경로 실제 읽기), `probe_sources.py`(후보 출처 추출 요약). 저장·커밋은 하지 않고 로그에 건수·주소·글 번호만 남긴다(본문을 로그에 찍지 않는다).
 - 2026-11-29 실측: 교육부 2쪽은 `page=2`(sources.yaml `pages: 2, page_param: page`), 정책브리핑 예비 경로는 `pressReleaseList.do?repCodeType=A&repCode=A00002`(교육부, 20건 추출·날짜 20/20). 교육청 1차로 서울 보도자료·공지, 경기 보도자료·공지를 추가했다(부산은 robots.txt SSL 오류, 광주·울산·세종은 접속 실패 → B-18).
 - 첫 실행(2026-11-28 11:04 KST, 수동): 8곳 모두 ok, 새 공지 74건(교육부 2·대교협 10·서울교육청 10·서울대 10·고려대 27·연세대 10·인천교육청 5·경남교육청 0[해당 글 없음]).
