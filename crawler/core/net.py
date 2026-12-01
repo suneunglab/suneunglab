@@ -16,7 +16,7 @@ def session():
 
 
 class Robots:
-    """C2: 우리 UA 규칙과 '*' 규칙 중 하나라도 금지면 금지. robots를 못 읽으면 수집하지 않음(없음 404 = 허용)."""
+    """C2: 우리 UA 규칙과 '*' 규칙 중 하나라도 금지면 금지. robots를 못 읽거나 서버 오류(5xx)면 수집하지 않음(없음 4xx = 허용, RFC 9309)."""
     def __init__(self, s):
         self.s, self.cache = s, {}
 
@@ -26,8 +26,11 @@ class Robots:
             rp = urllib.robotparser.RobotFileParser()
             try:
                 r = self.s.get(root + "/robots.txt", timeout=TIMEOUT)
-                rp.parse(r.text.splitlines() if r.status_code == 200 else [])
-                self.cache[root] = ("ok" if r.status_code == 200 else f"none({r.status_code})", rp)
+                if r.status_code >= 500:   # RFC 9309 2.3.1.4: 서버 오류면 전부 금지로 본다(12/01 성균관대 503에서 발견)
+                    self.cache[root] = (f"unavailable({r.status_code})", None)
+                else:
+                    rp.parse(r.text.splitlines() if r.status_code == 200 else [])
+                    self.cache[root] = ("ok" if r.status_code == 200 else f"none({r.status_code})", rp)
             except requests.RequestException as e:
                 self.cache[root] = (f"error({type(e).__name__})", None)
         state, rp = self.cache[root]

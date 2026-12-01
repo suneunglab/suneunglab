@@ -1,0 +1,3 @@
+# 73행 잔여(충북) 후보 — 12/01 probe_menu로 찾은 주소. 진단 뒤 통과한 것만 sources.yaml로 옮긴다.
+- {id: cbe-press, org_id: cbe, board_id: press, org: 충청북도교육청, board: 보도자료, type: html, url: "https://www.cbe.go.kr/news/na/ntt/selectNttList.do?mi=10301&bbsId=1158", keywords: A, category_default: policy}
+- {id: cbe-notice, org_id: cbe, board_id: notice, org: 충청북도교육청, board: 공지사항, type: html, url: "https://www.cbe.go.kr/cbe/na/ntt/selectNttList.do?mi=11576&bbsId=1762", keywords: A, category_default: policy}

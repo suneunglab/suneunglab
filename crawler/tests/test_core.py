@@ -99,6 +99,15 @@ def main():
     import re
     cfg = yaml.safe_load(open(os.path.join(ROOT, "sources.yaml"), encoding="utf-8"))
     assert len(cfg) >= 8 and len({c["id"] for c in cfg}) == len(cfg) and all(re.fullmatch(r"[a-z0-9-]+", c["org_id"]) and re.fullmatch(r"[a-z0-9-]+", c["board_id"]) for c in cfg)
+    # robots.txt 서버 오류(5xx)는 금지, 없음(404)은 허용(RFC 9309)
+    from core import net as _net
+    class _R:
+        def __init__(self, code): self.status_code, self.text = code, ""
+    class _S:
+        def __init__(self, code): self.code = code
+        def get(self, url, timeout=None): return _R(self.code)
+    assert _net.Robots(_S(503)).allowed("https://x.example/a")[0] is False
+    assert _net.Robots(_S(404)).allowed("https://x.example/a")[0] is True
     srv.shutdown(); print("ALL PASS — 5경우·이어 쓰기·수정 감지·3일 [주의]·복구·공개 차단·스키마")
 
 
