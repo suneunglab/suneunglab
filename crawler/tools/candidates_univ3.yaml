@@ -1,0 +1,4 @@
+# 75행 경희대 2차 진단: 입학처 첫 화면 메뉴에서 찾은 공지 게시판(probe_menu 12/02). 통과한 것만 sources.yaml로 옮긴다.
+- {id: khu-all, org_id: khu, board_id: admission, org: 경희대학교, board: 통합공지사항, type: html, url: "https://iphak.khu.ac.kr/submenu.do?menuurl=wvOt10B5et6zMa%2fM59G%2bxQ%3d%3d&", keywords: null, category_default: etc, show_raw: true}
+- {id: khu-n1, org_id: khu, board_id: admission-1, org: 경희대학교, board: 공지사항(1), type: html, url: "https://iphak.khu.ac.kr/submenu.do?menuurl=RnNfVbLHUGrJz9kJgEyRDQ%3d%3d&", keywords: null, category_default: etc}
+- {id: khu-n2, org_id: khu, board_id: admission-2, org: 경희대학교, board: 공지사항(2), type: html, url: "https://iphak.khu.ac.kr/submenu.do?menuurl=rOjsbGuR5i0fqsax24xcPQ%3d%3d&", keywords: null, category_default: etc}
