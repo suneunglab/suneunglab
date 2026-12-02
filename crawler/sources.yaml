@@ -16,6 +16,9 @@
    require_href: "MainLink.do", dedup: title_date, strip_title: ["^\\S+ 공지사항\\s+"]}
 - {id: yonsei, org_id: yonsei, board_id: admission-early, org: 연세대학교, board: 입학 공지(수시), type: html, url: "https://admission.yonsei.ac.kr/seoul/admission/html/rolling/notice.asp", keywords: null, category_default: etc, enabled: true,
    strip_title: ["\\s*작성일\\s*:.*$", "^\\[(수시모집|정시모집|공통)\\]\\s*"]}
+# 75행 대학 2차(2026-12-02 앞당김, Actions 진단): 경희대 통합공지사항(첫 화면 메뉴에서 확인, 목록 10행·날짜 10, 상세 팝업 JS → 목록 주소 K-7).
+# 성균관대 robots 503 지속 → 입학처 바로가기 확정. 한양대 첫 화면 JS(메뉴 링크 0) → 헤드리스 전 바로가기. 중앙대·한국외대 robots 금지, 서울시립대 게시판 금지(11/11 원문) → 링크 안내.
+- {id: khu-all, org_id: khu, board_id: admission, org: 경희대학교, board: 입학 통합공지사항, type: html, url: "https://iphak.khu.ac.kr/submenu.do?menuurl=wvOt10B5et6zMa%2fM59G%2bxQ%3d%3d&", keywords: null, category_default: etc, enabled: true}
 - {id: ice-exam, org_id: ice, board_id: exam, org: 인천광역시교육청, board: 학력평가자료, type: html, url: "https://www.ice.go.kr/ice/na/ntt/selectNttList.do?mi=10910&bbsId=1703", keywords: null, category_default: mock, enabled: true}
 - {id: gne-notice, org_id: gne, board_id: notice, org: 경상남도교육청, board: 공지사항, type: html, url: "https://www.gne.go.kr/user/bbs/BD_selectBbsList.do?q_bbsSn=1256", keywords: A, category_default: policy, enabled: true}
 # 72행 교육청 어댑터 1차(2026-11-29 앞당김, Actions 진단 probe.yml): 서울 보도자료·공지, 경기 보도자료·공지 추가.
