@@ -1,0 +1,8 @@
+# 74행 잔여(성균관대 robots 재확인)·75행 대학 2차 후보(크롤링대상목록 U4·U5·U7~U10). 진단 뒤 통과한 것만 sources.yaml로 옮긴다.
+- {id: skku-notice, org_id: skku, board_id: admission, org: 성균관대학교, board: 입학 공지, type: html, url: "https://admission.skku.edu/admission/html/ipsi/notice.html", keywords: null, category_default: etc}
+- {id: skku-rolling, org_id: skku, board_id: admission-early, org: 성균관대학교, board: 입학 공지(수시), type: html, url: "https://admission.skku.edu/admission/html/rolling/notice.html", keywords: null, category_default: etc}
+- {id: hanyang-main, org_id: hanyang, board_id: admission, org: 한양대학교, board: 입학처 첫 화면, type: html, url: "https://go.hanyang.ac.kr/", keywords: null, category_default: etc}
+- {id: khu-main, org_id: khu, board_id: admission, org: 경희대학교, board: 입학처 첫 화면, type: html, url: "https://iphak.khu.ac.kr/main.do", keywords: null, category_default: etc}
+- {id: cau-main, org_id: cau, board_id: admission, org: 중앙대학교, board: 입학처, type: html, url: "https://admission.cau.ac.kr/", keywords: null, category_default: etc}
+- {id: hufs-main, org_id: hufs, board_id: admission, org: 한국외국어대학교, board: 입학처, type: html, url: "https://adms.hufs.ac.kr/", keywords: null, category_default: etc}
+- {id: uos-list, org_id: uos, board_id: admission, org: 서울시립대학교, board: 입학 공지, type: html, url: "https://admission.uos.ac.kr/list.do", keywords: null, category_default: etc}
