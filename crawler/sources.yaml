@@ -8,6 +8,8 @@
    fallback: {id: moe-press-korea, org: 교육부(정책브리핑), board: 보도자료, type: html, keywords: A, category_default: policy, kice_watch: true,
      url: "https://www.korea.kr/briefing/pressReleaseList.do?repCodeType=A&repCode=A00002"}}   # 11/29 실측: 부처 코드 A00002 = 교육부
 - {id: kcue-press, org_id: kcue, board_id: press, org: 한국대학교육협의회, board: 보도자료, type: html, url: "https://www.kcue.or.kr/news/sub02/sub01.php", keywords: null, category_default: policy, enabled: true, adapter: kcue, kice_watch: true}
+# 76행(2026-12-03): 대교협 공지사항(05 7-1 kcue-notice, 사전 B) — Actions 진단 robots 없음(404)·목록 10행·날짜 10·상세 주소 있음(보도자료와 같은 구조)
+- {id: kcue-notice, org_id: kcue, board_id: notice, org: 한국대학교육협의회, board: 공지사항, type: html, url: "https://www.kcue.or.kr/notice/sub01.php", keywords: B, category_default: policy, enabled: true, adapter: kcue}
 - {id: sen-exam, org_id: sen, board_id: exam, org: 서울특별시교육청, board: 학력평가자료실, type: html, url: "https://www.sen.go.kr/user/bbs/BD_selectBbsList.do?q_bbsSn=1036", keywords: null, category_default: mock, enabled: true,
    table_cols: {title: 5, year: 2, month: 4}}  # 날짜 칸 없음 → 연도·월(일자 01 표시), 링크는 목록 주소(첨부 미수집, C1)
 - {id: snu, org_id: snu, board_id: admission, org: 서울대학교, board: 입학 공지, type: html, url: "https://admission.snu.ac.kr/undergraduate/notice", keywords: null, category_default: etc, enabled: true,
