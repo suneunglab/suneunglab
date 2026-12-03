@@ -29,3 +29,23 @@ for src in yaml.safe_load(open(sys.argv[1], encoding="utf-8")):
         import re
         print(" data_attrs:", list(dict.fromkeys(re.findall(r'data-[a-z]+="[^"]{1,30}"', html or "")))[:8])
         print(" js_calls:", list(dict.fromkeys(re.findall(r"(?:fn|go)[A-Za-z]*\([^)]{0,60}\)", html or "")))[:8])
+    if src.get("show_struct"):   # 제목 칸 구조 확인용 — 글자는 출력하지 않고 태그·클래스·글자 수·날짜 여부만
+        from bs4 import BeautifulSoup
+        import re
+        html, _ = net.fetch(s, src["url"], ()); soup = BeautifulSoup(html or "", "html.parser")
+        n = 0
+        for el in soup.select("tbody tr, ul li, ol li, div.list li, dl"):
+            links = [a for a in el.find_all("a") if len(a.get_text(strip=True)) >= 6]
+            if not (links and extract.norm_date(el.get_text(" ", strip=True))):
+                continue
+            a = max(links, key=lambda x: len(x.get_text(strip=True)))
+            parts = []
+            for d in a.find_all(True):
+                own = "".join(x for x in d.find_all(string=True, recursive=False)).strip()
+                if own:
+                    parts.append(f"{d.name}.{'.'.join(d.get('class') or [])}:{len(own)}{'(날짜)' if extract.norm_date(own) else ''}")
+            own = "".join(x for x in a.find_all(string=True, recursive=False)).strip()
+            print(f" row{n}: row={el.name}.{'.'.join(el.get('class') or [])} a.{'.'.join(a.get('class') or [])} a_own={len(own)} parts={parts}")
+            n += 1
+            if n >= 2:
+                break

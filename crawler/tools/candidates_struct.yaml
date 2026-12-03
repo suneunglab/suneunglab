@@ -1,0 +1,5 @@
+# 76행(12/03) 제목 칸 구조 진단: 목록 카드에 날짜·조회수·본문 미리보기가 제목에 섞이는 곳. 글자는 출력하지 않는다.
+- {id: cbe-press, org: 충청북도교육청, board: 보도자료, type: html, url: "https://www.cbe.go.kr/news/na/ntt/selectNttList.do?mi=10301&bbsId=1158", keywords: A, category_default: policy, show_struct: true}
+- {id: sen-press, org: 서울특별시교육청, board: 보도자료, type: html, url: "https://enews.sen.go.kr/news/list.do?step1=3&step2=1", keywords: A, category_default: policy, show_struct: true}
+- {id: goe-notice, org: 경기도교육청, board: 공지사항, type: html, url: "https://www.goe.go.kr/goe/na/ntt/selectNttList.do?mi=10100&bbsId=2012", keywords: A, category_default: policy, show_struct: true}
+- {id: snu, org: 서울대학교, board: 입학 공지, type: html, url: "https://admission.snu.ac.kr/undergraduate/notice", keywords: null, category_default: etc, show_struct: true}
