@@ -5,6 +5,9 @@ CATEGORY_KO = {"policy": "정책·제도", "schedule": "일정", "mock": "모의
                "regular": "정시", "result": "결과·경쟁률", "etc": "기타"}
 
 
+MAX_TITLE = 150   # 이보다 긴 '제목'은 목록 미리보기(본문)가 섞인 것으로 보고 저장하지 않는다(C1, 76행)
+
+
 def classify(title, cats):
     for c in cats:
         if any(k in title for k in c["keywords"]):

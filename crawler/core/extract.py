@@ -55,7 +55,8 @@ def extract(html, src):
         txt = el.get_text(" ", strip=True)
         if links and norm_date(txt):
             a = max(links, key=lambda x: len(x.get_text(strip=True)))
-            rows.append((a.get_text(" ", strip=True), a.get("href") or "", txt, a.get("onclick") or ""))
+            te = el.select_one(src["title_sel"]) if src.get("title_sel") else None   # 카드 안에 미리보기 글이 섞이는 곳(76행 충북)
+            rows.append(((te or a).get_text(" ", strip=True), a.get("href") or "", txt, a.get("onclick") or ""))
     if not rows:
         for a in soup.find_all("a"):
             txt = a.get_text(" ", strip=True)

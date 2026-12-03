@@ -11,7 +11,7 @@
 - {id: sen-exam, org_id: sen, board_id: exam, org: 서울특별시교육청, board: 학력평가자료실, type: html, url: "https://www.sen.go.kr/user/bbs/BD_selectBbsList.do?q_bbsSn=1036", keywords: null, category_default: mock, enabled: true,
    table_cols: {title: 5, year: 2, month: 4}}  # 날짜 칸 없음 → 연도·월(일자 01 표시), 링크는 목록 주소(첨부 미수집, C1)
 - {id: snu, org_id: snu, board_id: admission, org: 서울대학교, board: 입학 공지, type: html, url: "https://admission.snu.ac.kr/undergraduate/notice", keywords: null, category_default: etc, enabled: true,
-   strip_title: ["\\s*첨부파일 있음$"]}
+   strip_title: ["\\s*첨부파일 있음$", "\\s*새글$"]}   # 76행: 새 글 표시 제외
 - {id: korea, org_id: korea, board_id: admission, org: 고려대학교, board: 입학 공지, type: html, url: "https://oku.korea.ac.kr/oku/index.do?MENU_ID=750", keywords: null, category_default: etc, enabled: true,
    require_href: "MainLink.do", dedup: title_date, strip_title: ["^\\S+ 공지사항\\s+"]}
 - {id: yonsei, org_id: yonsei, board_id: admission-early, org: 연세대학교, board: 입학 공지(수시), type: html, url: "https://admission.yonsei.ac.kr/seoul/admission/html/rolling/notice.asp", keywords: null, category_default: etc, enabled: true,
@@ -23,14 +23,14 @@
 - {id: gne-notice, org_id: gne, board_id: notice, org: 경상남도교육청, board: 공지사항, type: html, url: "https://www.gne.go.kr/user/bbs/BD_selectBbsList.do?q_bbsSn=1256", keywords: A, category_default: policy, enabled: true}
 # 72행 교육청 어댑터 1차(2026-11-29 앞당김, Actions 진단 probe.yml): 서울 보도자료·공지, 경기 보도자료·공지 추가.
 # 부산(pen)은 robots.txt를 SSL 오류로 못 읽어 수집하지 않음(C2) · 광주·울산·세종은 접속 실패 · 대전 차단 · 대구 검색 봇 금지 취지 존중 → 국내 IP 재판정(B-18·B-19) 또는 링크 안내.
-- {id: sen-press, org_id: sen, board_id: press, org: 서울특별시교육청, board: 보도자료, type: html, url: "https://enews.sen.go.kr/news/list.do?step1=3&step2=1", keywords: A, category_default: policy, enabled: true}
+- {id: sen-press, org_id: sen, board_id: press, org: 서울특별시교육청, board: 보도자료, type: html, url: "https://enews.sen.go.kr/news/list.do?step1=3&step2=1", keywords: A, category_default: policy, enabled: true, title_sel: "strong.tit"}   # 76행: 날짜·조회수 제외
 - {id: sen-notice, org_id: sen, board_id: notice, org: 서울특별시교육청, board: 공지사항, type: html, url: "https://www.sen.go.kr/user/bbs/BD_selectBbsList.do?q_bbsSn=1100", keywords: A, category_default: policy, enabled: true}
-- {id: goe-press, org_id: goe, board_id: press, org: 경기도교육청, board: 보도자료, type: html, url: "https://www.goe.go.kr/goe/na/ntt/selectNttList.do?mi=10102&bbsId=1922", keywords: A, category_default: policy, enabled: true}   # 상세 링크 JS → 목록 주소(K-7)
-- {id: goe-notice, org_id: goe, board_id: notice, org: 경기도교육청, board: 공지사항, type: html, url: "https://www.goe.go.kr/goe/na/ntt/selectNttList.do?mi=10100&bbsId=2012", keywords: A, category_default: policy, enabled: true}   # 상세 링크 JS → 목록 주소(K-7)
+- {id: goe-press, org_id: goe, board_id: press, org: 경기도교육청, board: 보도자료, type: html, url: "https://www.goe.go.kr/goe/na/ntt/selectNttList.do?mi=10102&bbsId=1922", keywords: A, category_default: policy, enabled: true, strip_title: ["\\s*등록일\\s*:.*$"]}   # 상세 링크 JS → 목록 주소(K-7)
+- {id: goe-notice, org_id: goe, board_id: notice, org: 경기도교육청, board: 공지사항, type: html, url: "https://www.goe.go.kr/goe/na/ntt/selectNttList.do?mi=10100&bbsId=2012", keywords: A, category_default: policy, enabled: true, strip_title: ["\\s*등록일\\s*:.*$"]}   # 상세 링크 JS → 목록 주소(K-7)
 # 73행 교육청 어댑터 2차(2026-11-30 앞당김, Actions 진단): 부산 보도자료·공지 추가(1차 SSL 오류 해소). 충남·제주 robots 차단, 강원(SSL)·전남·광주·울산·세종(접속 실패)은
 # 미국 IP에서 판정 불가 → 국내 IP 재판정 또는 링크 안내(결정 24와 같은 처리). 충북은 허용이나 게시판 주소 미확인(첫 화면 JS 이동), 경북·전북 검색 봇 금지 취지 존중 제외, 경남은 공지(기존)만.
 - {id: pen-press, org_id: pen, board_id: press, org: 부산광역시교육청, board: 보도자료, type: html, url: "https://www.pen.go.kr/main/na/ntt/selectNttList.do?mi=30397&bbsId=2286", keywords: A, category_default: policy, enabled: true}   # 11/30 재판정: robots ok(1차 SSL 오류 해소), 상세 링크 JS → 목록 주소(K-7)
 - {id: pen-notice, org_id: pen, board_id: notice, org: 부산광역시교육청, board: 공지사항, type: html, url: "https://www.pen.go.kr/main/na/ntt/selectNttList.do?mi=31659&bbsId=2282", keywords: A, category_default: policy, enabled: true}   # 11/30 재판정, 상세 링크 JS → 목록 주소(K-7)
 # 73행 잔여(2026-12-01): 충북 — 첫 화면 cbe/main.do·news/main.do의 메뉴 링크로 게시판 주소 확인(목록 10·17행, 상세 링크 JS → 목록 주소 K-7)
-- {id: cbe-press, org_id: cbe, board_id: press, org: 충청북도교육청, board: 보도자료, type: html, url: "https://www.cbe.go.kr/news/na/ntt/selectNttList.do?mi=10301&bbsId=1158", keywords: A, category_default: policy, enabled: true}
+- {id: cbe-press, org_id: cbe, board_id: press, org: 충청북도교육청, board: 보도자료, type: html, url: "https://www.cbe.go.kr/news/na/ntt/selectNttList.do?mi=10301&bbsId=1158", keywords: A, category_default: policy, enabled: true, title_sel: "dt"}   # 76행: 카드에 본문 미리보기(dd.txt)가 함께 있어 제목 칸(dt)만 읽음
 - {id: cbe-notice, org_id: cbe, board_id: notice, org: 충청북도교육청, board: 공지사항, type: html, url: "https://www.cbe.go.kr/cbe/na/ntt/selectNttList.do?mi=11576&bbsId=1762", keywords: A, category_default: policy, enabled: true}

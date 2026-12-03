@@ -58,6 +58,8 @@ def run(a, now=None):
         words = kw["dicts"].get(src.get("keywords") or "", []); n = 0
         for title_raw, href, dtext in rows:
             t = extract.norm_title(title_raw)
+            if len(t) > model.MAX_TITLE:
+                st["long_title"] = st.get("long_title", 0) + 1; continue
             if not t or not model.keep(t, words, kw["exclude"]):
                 continue
             js = not href or href == "#" or href.lower().startswith("javascript")
@@ -87,7 +89,7 @@ def run(a, now=None):
         json.dump(st_all, f, ensure_ascii=False, indent=2)
     print(json.dumps({k: st_all[k] for k in ("run_at", "new", "changed", "same", "dup", "total_saved", "kice_signals")}, ensure_ascii=False))
     for x in st_all["sources"]:
-        print(f'{x["id"]:12} {x["result"]:15} items={x.get("items")} robots={x.get("robots")} mode={x.get("mode")} ms={x.get("ms")}')
+        print(f'{x["id"]:12} {x["result"]:15} items={x.get("items")} robots={x.get("robots")} mode={x.get("mode")} ms={x.get("ms")}' + (f' long_title={x["long_title"]}' if x.get("long_title") else ""))
     return 1 if any(m.startswith("[주의]") for m in msgs) else 0
 
 

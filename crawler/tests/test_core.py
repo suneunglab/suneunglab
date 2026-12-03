@@ -108,7 +108,21 @@ def main():
         def get(self, url, timeout=None): return _R(self.code)
     assert _net.Robots(_S(503)).allowed("https://x.example/a")[0] is False
     assert _net.Robots(_S(404)).allowed("https://x.example/a")[0] is True
-    srv.shutdown(); print("ALL PASS — 5경우·이어 쓰기·수정 감지·3일 [주의]·복구·공개 차단·스키마")
+    # 76행 분류 규칙(categories.yaml, 위에서 먼저 맞는 것)·제외어·제목 칸·긴 제목 방어
+    from core import model as _m, extract as _x
+    cats = yaml.safe_load(open(os.path.join(ROOT, "categories.yaml"), encoding="utf-8"))
+    kwd = yaml.safe_load(open(os.path.join(ROOT, "keywords.yaml"), encoding="utf-8"))
+    for title, want in [("2028 수시모집 지원서 접수현황(최종)", "result"), ("정시모집 경쟁률 안내", "result"),
+                        ("2028학년도 대입전형 기본사항", "policy"), ("수시모집 원서접수 안내", "schedule"),
+                        ("수시모집 1단계 합격자 발표", "schedule"), ("9월 고2 전국연합학력평가 통계자료", "mock"),
+                        ("2028 수시 모집요강", "early"), ("2028 정시 모집요강", "regular"),
+                        ("수능 이의신청 심사 결과 발표", "result"), ("부정행위 대응 방안 발표", None), ("입학설명회 개최", None)]:
+        assert _m.classify(title, cats) == want, (title, _m.classify(title, cats))
+    assert not _m.keep("교사 임용후보자 선정경쟁시험 안내", None, kwd["exclude"])
+    card = '<ul><li><a href="#"><span class="date">2026.12</span><dl><dt>수능 대비 안내</dt><dd class="txt">' + "본문 미리보기 " * 30 + '</dd></dl></a> 2026-12-02</li></ul>'
+    assert _x.extract(card, {"title_sel": "dt"})[0][0][0] == "수능 대비 안내"
+    assert len(_x.extract(card, {})[0][0][0]) > _m.MAX_TITLE   # 제목 칸 지정이 없으면 긴 제목 → run.py가 저장하지 않음
+    srv.shutdown(); print("ALL PASS — 5경우·이어 쓰기·수정 감지·3일 [주의]·복구·공개 차단·스키마·분류 규칙·제목 칸")
 
 
 if __name__ == "__main__":

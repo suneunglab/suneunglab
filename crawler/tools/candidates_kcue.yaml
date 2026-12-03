@@ -1,0 +1,2 @@
+# 76행(12/03) 대교협 공지사항(05 7-1 kcue-notice, 크롤링대상목록 A4) 진단 — 보도자료와 같은 구조(kcue 어댑터).
+- {id: kcue-notice, org_id: kcue, board_id: notice, org: 한국대학교육협의회, board: 공지사항, type: html, url: "https://www.kcue.or.kr/notice/sub01.php", keywords: B, category_default: policy, adapter: kcue, show_raw: true}
