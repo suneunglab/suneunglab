@@ -1,0 +1,43 @@
+"""운영 채널 번호 찾기(B-17, 70행). 봇을 채널 관리자로 넣고 채널에 글을 1개 올린 뒤 실행한다.
+getUpdates에서 봇이 받은 채널 글(channel_post)의 채널 번호를 찾아
+① 비공개 상태 폴더가 있으면 telegram.json에 저장(공개 저장소에는 쓰지 않음)하고
+② 없으면 그 채널에 번호 안내 메시지를 보내 Paul이 Secrets(TELEGRAM_CHAT_ID)에 넣게 한다.
+로그에는 찾은 채널 수와 저장 방식만 쓴다(번호·토큰·채널 이름 미출력, Actions에서는 ::add-mask::)."""
+import argparse, json, os, sys
+import requests
+
+
+def find(updates):
+    seen = []
+    for u in updates.get("result", []):
+        ch = (u.get("channel_post") or u.get("my_chat_member") or {}).get("chat") or {}
+        if ch.get("type") == "channel" and ch.get("id") not in seen:
+            seen.append(ch.get("id"))
+    return seen
+
+
+def main(argv=None, session=requests):
+    ap = argparse.ArgumentParser(); ap.add_argument("--state", default=""); a = ap.parse_args(argv)
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    if not token:
+        print("setup: TELEGRAM_BOT_TOKEN 없음"); return 1
+    r = session.get(f"https://api.telegram.org/bot{token}/getUpdates", timeout=20)
+    if r.status_code != 200:
+        print(f"setup: getUpdates HTTP {r.status_code}"); return 1
+    ids = find(r.json())
+    print(f"setup: 찾은 채널 {len(ids)}개")
+    if len(ids) != 1:
+        print("setup: 채널이 1개가 아님 — 봇을 운영 채널 관리자로 넣고 채널에 글을 1개 올린 뒤 다시 실행"); return 1
+    cid = ids[0]
+    if os.environ.get("GITHUB_ACTIONS"):
+        print(f"::add-mask::{cid}")
+    if a.state and os.path.isdir(a.state):
+        json.dump({"chat_id": cid}, open(os.path.join(a.state, "telegram.json"), "w", encoding="utf-8"))
+        print("setup: 비공개 상태 저장소에 저장함"); return 0
+    s = session.post(f"https://api.telegram.org/bot{token}/sendMessage",
+                     data={"chat_id": cid, "text": f"수능랩 운영 채널 번호: {cid}\nGitHub Secrets에 이름 TELEGRAM_CHAT_ID로 이 숫자를 넣어 주세요(PRIVATE_REPO_TOKEN을 등록하면 이 단계 없이 자동 저장됩니다)."}, timeout=20)
+    print(f"setup: 채널에 번호 안내 보냄(HTTP {s.status_code}) — 비공개 상태 저장소 없음"); return 0 if s.status_code == 200 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

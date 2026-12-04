@@ -5,6 +5,8 @@
 # - 비공개 상태(streak.json·crawl_status.json·alerts.txt·kice_signals.json): 비공개 저장소
 #   suneunglab/suneunglab-crawler-test 의 crawler-state/ 에 커밋. 이 저장소에는 절대 쓰지 않는다(run.py가 막음).
 #   비공개 저장소 토큰(Secrets: PRIVATE_REPO_TOKEN)이 없으면 상태는 임시 폴더에만 두고(연속 실패 감지 꺼짐) 공지 수집만 한다.
+# - 운영 알림(B-17): Secrets TELEGRAM_BOT_TOKEN + 채널 번호(TELEGRAM_CHAT_ID 또는 비공개 상태의 telegram.json)가 있으면
+#   [주의]는 즉시, [정보]는 하루 1번 묶음으로 운영 채널에 보낸다(tools/notify.py, telegram.yml로 연결·시험).
 name: crawl
 on:
   schedule:
@@ -53,6 +55,12 @@ jobs:
           echo "rc=$?" >> "$GITHUB_OUTPUT"
           echo "state=$STATE" >> "$GITHUB_OUTPUT"
           cat "$STATE/alerts.txt" 2>/dev/null || true
+      - name: 운영 알림 발송(텔레그램, B-17 — 토큰이 없으면 건너뜀)
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: TODAY=$(date +%F) python crawler/tools/notify.py --alerts "${{ steps.run.outputs.state }}/alerts.txt" --state "${{ steps.run.outputs.state }}" || echo "::warning::알림 발송 실패(수집 결과에는 영향 없음)"
       - name: 공개 결과 커밋(data/notices만)
         run: |
           git config user.name "suneunglab-bot"
