@@ -61,6 +61,18 @@ def _jsonable(o):
     return o
 
 
+_STD = None
+
+
+def known_standards():
+    """data/standards.yaml(317개)의 코드 집합(V-1 코드–목록 대조, F17). 파일이 없으면 None(검사 생략)."""
+    global _STD
+    if _STD is None:
+        f = ROOT / "data" / "standards.yaml"
+        _STD = {s["code"] for s in yaml.safe_load(f.read_text(encoding="utf-8"))["standards"]} if f.exists() else set()
+    return _STD or None
+
+
 def check_lesson(path, data, errors, warns):
     data = _jsonable(data)
     for e in sorted(_schema("lesson.schema.json").iter_errors(data), key=lambda e: list(e.path)):
@@ -96,6 +108,11 @@ def check_lesson(path, data, errors, warns):
         sub, probs = s["subject"], s["problems"]
         tag = sub
         c = s["concept"]
+        std = known_standards()
+        if std:
+            for code in set(c["standards"]) | {q["standard"] for q in probs}:
+                if code not in std:
+                    errors.append(f"{tag}: 성취기준 코드 {code}가 목록(data/standards.yaml)에 없음(V-1, F17)")
         if g == 1 and any(not x.startswith("[10") for x in c["standards"]):
             errors.append(f"{tag}: 고1 트랙(g1) 성취기준은 [10…] 코드(04 5절)")
         _check_copyright(tag + " 개념", c["copyright"], data["status"], errors)
