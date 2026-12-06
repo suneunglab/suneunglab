@@ -122,7 +122,14 @@ def main():
     card = '<ul><li><a href="#"><span class="date">2026.12</span><dl><dt>수능 대비 안내</dt><dd class="txt">' + "본문 미리보기 " * 30 + '</dd></dl></a> 2026-12-02</li></ul>'
     assert _x.extract(card, {"title_sel": "dt"})[0][0][0] == "수능 대비 안내"
     assert len(_x.extract(card, {})[0][0][0]) > _m.MAX_TITLE   # 제목 칸 지정이 없으면 긴 제목 → run.py가 저장하지 않음
-    srv.shutdown(); print("ALL PASS — 5경우·이어 쓰기·수정 감지·3일 [주의]·복구·공개 차단·스키마·분류 규칙·제목 칸")
+    # 71행 K2(2026-12-06): 교육청 게시판은 사전 A∪C — '전국연합·모의고사·진학'도 받는다
+    d = kwd["dicts"]; assert set(d["AC"]) == set(d["A"]) | set(d["C"])
+    assert _m.keep("2027 3월 전국연합 모의고사 시행 안내", d["AC"], kwd["exclude"])
+    assert not _m.keep("2027 3월 전국연합 모의고사 시행 안내", d["A"], kwd["exclude"])
+    srcs = yaml.safe_load(open(os.path.join(ROOT, "sources.yaml"), encoding="utf-8"))
+    edu = [s for s in srcs if s["org"].endswith("교육청") and s.get("keywords")]
+    assert edu and all(s["keywords"] == "AC" for s in edu), [s["id"] for s in edu if s["keywords"] != "AC"]
+    srv.shutdown(); print("ALL PASS — 5경우·이어 쓰기·수정 감지·3일 [주의]·복구·공개 차단·스키마·분류 규칙·제목 칸·교육청 사전 A∪C")
 
 
 if __name__ == "__main__":
