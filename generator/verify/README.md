@@ -18,7 +18,7 @@
 2. `python -m generator.verify.blind make 결과.yaml 문제만.yaml` → 검증 하위 세션이 문제만.yaml만 받아 answers.yaml 작성 → `blind compare 결과.yaml answers.yaml 고친결과.yaml`
 3. `python -m generator.verify.overlap 고친결과.yaml <그날 교과서 OCR 쪽 텍스트>` (텍스트는 임시 파일, 실행 뒤 삭제)
 4. 비공개 저장소 Actions: `overlap`(기출)·`variant`
-5. 학습 파일로 합친 뒤 `python tools/validate_content.py` → 게시/보류 판정(81행)
+5. 학습 파일로 합친 뒤 `python tools/validate_content.py` → 게시/보류 판정 `generator/publish/gate.py`(81행, B-23)
 
 ## 시험
 `python generator/verify/tests/test_verify.py` — 원문 없이 만든 가짜 글로 시험한다.
