@@ -17,9 +17,11 @@ const section = path === '/' ? 'home'
 const pageTitle = title ? `${title} | ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`;
 const canonical = new URL(path, SITE.url).href;
 const cur = (href) => (path === href ? 'page' : undefined);
+// B-27(2026-12-08): 검색 색인(Pagefind)은 학습(T3)·개념 지도·수능 제도만(03 A11). 페이지 noindex는 사이트맵에서도 뺀다(tools/postbuild.mjs가 data-page-noindex를 읽음).
+const searchable = !noindex && (/^\/g[123]\/\d{4}\/\d{4}-\d{2}-\d{2}\/$/.test(path) || path.startsWith('/concepts/') || path.startsWith('/system/'));
 ---
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-page-noindex={noindex ? "" : undefined}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -72,7 +74,7 @@ const cur = (href) => (path === href ? 'page' : undefined);
     </div>
   </header>
   {SITE.notice && <div class="notice" role="note">{SITE.notice}</div>}
-  <main id="main" class="wrap" tabindex="-1"><slot /></main>
+  <main id="main" class="wrap" tabindex="-1" data-pagefind-body={searchable ? "" : undefined}><slot /></main>
   <footer class="foot">
     <div class="wrap">
       <nav aria-label="사이트 정보">{FOOTER.map(([href, text], i) => <>{i > 0 && ' · '}<a href={href}>{text}</a></>)}</nav>

@@ -3,6 +3,17 @@
   "private": true,
   "type": "module",
   "version": "0.1.0",
-  "scripts": { "build": "astro build", "dev": "astro dev" },
-  "dependencies": { "astro": "5.18.1", "katex": "0.16.11", "js-yaml": "4.1.0" }
+  "scripts": {
+    "build": "astro build && node tools/postbuild.mjs && pagefind --site dist",
+    "dev": "astro dev",
+    "build:site": "astro build"
+  },
+  "dependencies": {
+    "astro": "5.18.1",
+    "js-yaml": "4.1.0",
+    "katex": "0.16.11"
+  },
+  "devDependencies": {
+    "pagefind": "1.6.0"
+  }
 }

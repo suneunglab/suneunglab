@@ -1,13 +1,15 @@
 ---
-// 검색 `/search/`(A11, noindex) — 03 화면설계 8절. Pagefind 연결은 B-27(12/24). 지금은 자리와 대체 경로만. 2026-11-19 B-07.
+// 검색 `/search/`(A11, noindex) — 03 화면설계 8절. 2026-11-19 B-07 자리 → 2026-12-08 B-27 Pagefind 연결.
+// 색인 대상 = 학습(T3)·개념 지도·수능 제도(Base.astro data-pagefind-body). 공지는 제외(공지 목록의 제목 검색을 쓴다).
+// 색인은 빌드 뒤 `pagefind --site dist`가 만든다(package.json build). 자바스크립트가 꺼져 있으면 바로가기만 보인다.
 import Base from '../../layouts/Base.astro';
 ---
 <Base title="검색" noindex>
   <h1>검색</h1>
-  <form class="filters" role="search" onsubmit="return false">
-    <label class="q">찾을 말 <input type="search" placeholder="예: 이차부등식, 문화 상대주의" disabled /></label>
-  </form>
-  <p class="demo" role="note">검색은 학습 콘텐츠를 올리기 시작할 때 엽니다. 학습·개념 지도·수능 제도 페이지를 찾고, 공지는 <a href="/notices/">입시·기관 공지</a>의 제목 검색을 쓰세요.</p>
+  <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+  <div id="search" role="search" aria-label="사이트 검색"></div>
+  <noscript><p class="demo">검색은 자바스크립트가 필요합니다. 아래 바로가기를 이용하세요.</p></noscript>
+  <p class="muted">학습·개념 지도·수능 제도 페이지를 찾습니다. 공지는 <a href="/notices/">입시·기관 공지</a>의 제목 검색을 쓰세요.</p>
   <h2>바로가기</h2>
   <ul class="shortcuts">
     <li><a href="/">홈</a></li>
@@ -15,4 +17,20 @@ import Base from '../../layouts/Base.astro';
     <li><a href="/system/">수능 제도</a></li>
     <li><a href="/notices/">입시·기관 공지</a></li>
   </ul>
+  <script is:inline src="/pagefind/pagefind-ui.js"></script>
+  <script is:inline>
+    window.addEventListener('DOMContentLoaded', () => {
+      if (!window.PagefindUI) return;
+      new PagefindUI({ element: '#search', showSubResults: true, showImages: false,
+        translations: { placeholder: '예: 이차부등식, 문화 상대주의', zero_results: '"[SEARCH_TERM]"에 맞는 페이지가 없습니다', many_results: '[COUNT]개 결과', one_result: '1개 결과', clear_search: '지우기', load_more: '더 보기' } });
+      const q = new URLSearchParams(location.search).get('q');
+      if (q) { const i = document.querySelector('#search input'); if (i) { i.value = q; i.dispatchEvent(new Event('input')); } }
+    });
+  </script>
+  <style is:global>
+    /* Pagefind 기본 화면을 사이트 색·글꼴에 맞춤(다크 모드 포함), 글자 12px 이상(63행 점검 기준) */
+    #search { --pagefind-ui-scale: 0.9; --pagefind-ui-primary: var(--accent); --pagefind-ui-text: var(--ink); --pagefind-ui-background: var(--bg);
+      --pagefind-ui-border: var(--line, #8a94a3); --pagefind-ui-tag: var(--notice-bg); --pagefind-ui-font: var(--font); }
+    #search .pagefind-ui__search-clear { font-size: 14px; }
+  </style>
 </Base>

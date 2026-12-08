@@ -26,10 +26,10 @@
 ```
 cd site
 npm ci
-npx astro build            # 콘텐츠 없이 빌드(준비 중 표시)
-DATA_DIR=<YAML 폴더> npx astro build   # 콘텐츠 넣어 빌드
+npm run build              # astro build → tools/postbuild.mjs(sitemap.xml) → pagefind --site dist(검색 색인)
+DATA_DIR=<YAML 폴더> npm run build   # 콘텐츠 넣어 빌드
 ```
-결과는 `site/dist/`(저장소에 올리지 않음).
+결과는 `site/dist/`(저장소에 올리지 않음). Cloudflare Pages 빌드 명령도 `npm run build`(검색 색인까지 만든다).
 
 ## 테마·공통 틀(B-05, 2026-11-17 — 계획서 53행 앞당김)
 - **색**: 워드마크 A안 남색 `#1F3A5F` + 주황 `#F28C28`(2026-10-29 확정). 다크 모드는 B안 색(흰색 + 민트 `#5FD3B3`)을 운영체제 설정에 따라 자동 적용. 시안 v0.1의 주황 `#e8742a`·다크 하늘색/연주황은 확정 색으로 바로잡음. 글자에 쓰는 주황은 대비 때문에 `#b45309`(흰 바탕 5.0:1).
@@ -56,7 +56,7 @@ DATA_DIR=<YAML 폴더> npx astro build   # 콘텐츠 넣어 빌드
 - **구독 `/subscribe/`(A1)**: 트랙 카드(그날 코호트)·RSS 주소 복사 단추. RSS(B-27)·텔레그램(B-17)은 '준비 중'.
 - **개념 지도 `/concepts/`(C1)**: 6과목 범위만(과목 지도·성취기준 페이지는 개념 카드가 쌓이면).
 - **소개·법적**: `/about/`(A3)·`/about/how-it-works/`(A4, AI 이용 고지)·`/about/license/`(A5)·`/about/corrections/`(A6, 기록 없음)·`/about/report/`(A7 — 설문지는 B-28, 그 전엔 이메일)·`/about/bot/`(A8, noindex — UA `SuneungLabBot/0.1`)·`/privacy/`(A9)·`/contact/`(A10). 문안은 02_설계 09_법적페이지_초안 v1.0 그대로이며 `[ ]`는 확정 전 값(시행일·통계 도구·광고 시기). 법률 자문 아님 — LR-5 전문가 확인 권고.
-- **검색 `/search/`(A11)·404(A12)**: noindex. 검색은 Pagefind(B-27) 전까지 자리만.
+- **검색 `/search/`(A11)·404(A12)**: noindex. 검색은 Pagefind(B-27, 2026-12-08 연결).
 - **공통**: 페이지별 `noindex`(Base.astro `noindex` 속성), 공지·제도 페이지 상단 면책 문구(09 6절). 학습 페이지의 옛 시안 주소 `/report/` → `/about/report/` 정정.
 - **점검(2026-11-19)**: 새 16페이지 × 360·1280px × 라이트·다크 = 64화면 가로 넘침 0, 실제 화면 글자 대비 4.5:1 미만 0, 메뉴 7·바닥글 7, 공지 필터 동작(분류 '모의평가·학평' 5→2, 없는 말 0건 + 안내). 기존 7페이지 28화면도 다시 점검(넘침 0·KaTeX 오류 0). 남은 깨진 내부 링크는 다른 백로그 몫: 트랙 아카이브·캘린더(T4·T6)·RSS `feed.xml`(B-27), 11/09 시안 고3 페이지의 `/g3/2028/`(고3 슬롯은 2027-03-01 시작).
 
@@ -82,3 +82,6 @@ DATA_DIR=<YAML 폴더> npx astro build   # 콘텐츠 넣어 빌드
 **B-13(2026-11-24)**: 트랙 실데이터 — `content/lessons/…`(게시만)에서 오늘의 학습·최근 7일·전날/다음날을 만든다(없으면 '준비 중', 예시 제목은 게시가 하나도 없을 때 T2 오늘 줄에만). 아카이브 `/g{N}/{코호트}/archive/`(T4 — 월·과목·평가 요소 필터, 브라우저 안), 시험 캘린더 `/g{N}/{코호트}/calendar/`(T6 — 목록·달력 전환, `data/schedules.yaml`), 1주차 점검 D3 인쇄용 정답 모음·D6 성취기준 코드 중복 제거·D7 개념 카드 한 줄 요지. 성취기준 슬러그 변환표 `data/standards.yaml`(317행, `tools/gen_standards.py`). 남은 것: 트랙 RSS·검색(B-27), 개념 지도 실데이터(B-32, 2026-11-26 정정 — 이전 기록의 B-26·B-14는 잘못 적은 번호).
 
 **63행 점검(2026-11-25)**: `tools/a11y_audit.cjs` — dist 전체 페이지 × 폭 320·360·768·1280 × 라이트·다크로 가로 넘침·KaTeX 오류·SVG 대체 텍스트·img alt·글자 대비(로고 제외, WCAG 1.4.3 예외)·12px 미만 글자·제목 순서·lang·키보드 초점을 본다. 고친 것: 홈 h1(화면 읽기용 `.sr-only`), 개념 지도·구독 제목 단계(h1→h3 건너뜀), 달력 글자 11·10px → 12px, 게시 콘텐츠 그림 `fig/*.svg`를 파일에서 읽고 `<title>` 없으면 빌드 중단·`role="img"` 부여.
+
+**B-27(2026-12-08, 계획서 89행 앞당김)**: ① 트랙 RSS `/g1/feed.xml`·`/g2/feed.xml`·`/g3/feed.xml`(`src/pages/[track]/feed.xml.js` — 트랙 슬롯 기준, 그 슬롯의 오늘 코호트가 게시한 최근 20일, 항목은 링크·과목 목록만) ② `robots.txt`(`/search/`만 막음, Sitemap 줄) ③ `sitemap.xml`(`tools/postbuild.mjs` — 빌드 결과에서 페이지 noindex `data-page-noindex`를 뺀 색인 페이지만) ④ 검색 Pagefind 1.6.0(색인 = 학습 T3·개념 지도·수능 제도, `Base.astro`의 `data-pagefind-body`, 공지 제외). 게시 콘텐츠가 없는 날 페이지(시안·준비 중)는 noindex. 점검: 내부 깨진 링크 0(RSS 3개 해소), 100화면 가로 넘침·대비 미달 0, 접근성 304회 로드 문제 0(검색 지우기 단추 11.2px → 14px 고침).
+

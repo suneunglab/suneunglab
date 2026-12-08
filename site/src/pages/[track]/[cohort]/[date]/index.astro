@@ -3,6 +3,7 @@
 // 2026-11-18 B-06: 그날(빌드한 날, KST) 트랙별 페이지를 만든다. 11/09 시안 페이지 2개는 점검 기준으로 남긴다.
 // 2026-11-24 B-13: 게시 콘텐츠(content/lessons/…)가 있는 날짜는 모두 페이지를 만든다(학년이 바뀐 이전 기록은 그때 학년 트랙 주소).
 //   전날·다음날 링크(게시된 날만), D3 인쇄용 정답 모음, D6 성취기준 중복 제거, D7 한 줄 요지.
+// 2026-12-08 B-27: 게시 콘텐츠가 없는 날(시안·준비 중)은 noindex — 사이트맵·검색 색인에서 빠진다(얇은 페이지 금지, 02 5절).
 import Base from '../../../../layouts/Base.astro';
 import { loadLesson, listLessons, uniq, figureHtml, SUBJECTS, BEHAVIOR, rich, svg, choiceMark, dots, weekday } from '../../../../lib/content.js';
 import { kstToday, tracksOn } from '../../../../lib/tracks.js';
@@ -34,7 +35,7 @@ const nextD = dates.find((d) => d > DATE);
 const hrefOf = (d) => `/g${gradeOf(Number(cohort), d)}/${cohort}/${d}/`;
 const badgeText = doc?.badge === '사람 검수' ? `사람 검수(${String(doc.reviewed_at || '').slice(0, 10)})` : doc?.badge === '정정됨' ? '정정됨' : '자동 검증 통과(정답을 모르는 별도 검증 일치)';
 ---
-<Base title={`${label} ${DATE} 오늘의 학습`}>
+<Base title={`${label} ${DATE} 오늘의 학습`} noindex={!doc}>
   <p class="head-line">{label} | {DATE}({weekday(DATE)}) | <DDay cohort={cohort} from={DATE} form="page" /></p>
   <h1>오늘의 학습 — 6과목 개념과 문제</h1>
   <div class="datenav">{prevD ? <a href={hrefOf(prevD)} rel="prev">◀ 전날</a> : <span>◀ 전날</span>}<a href={`/g${gradeOf(Number(cohort), kstToday())}/${cohort}/archive/`}>아카이브</a>{nextD ? <a href={hrefOf(nextD)} rel="next">다음날 ▶</a> : <span>다음날 ▶</span>}</div>
