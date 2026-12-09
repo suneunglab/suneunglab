@@ -85,6 +85,9 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: TODAY=$(date +%F) python crawler/tools/notify.py --alerts "${{ steps.run.outputs.state }}/alerts.txt" --state "${{ steps.run.outputs.state }}" || echo "::warning::알림 발송 실패(수집 결과에는 영향 없음)"
+      - name: 운영자 상태 보고서(B-26 — 비공개 저장소 ops/status.md, 토큰이 있을 때만)
+        if: always() && env.HAS_STATE_TOKEN == 'true'
+        run: python tools/ops_status.py --private "$GITHUB_WORKSPACE/_private" || echo "::warning::운영자 상태 보고서 실패(수집 결과에는 영향 없음)"
       - name: 공개 결과 커밋(data/notices만)
         run: |
           git config user.name "suneunglab-bot"
@@ -101,7 +104,7 @@ jobs:
         run: |
           git config user.name "suneunglab-bot"
           git config user.email "suneunglab@users.noreply.github.com"
-          git add crawler-state
+          git add crawler-state ops
           if ! git diff --cached --quiet; then git commit -m "crawler-state $(date +%F)" && git pull --rebase -q && git push; fi
       - name: 경보가 있으면 실패로 표시([주의])
         if: steps.run.outputs.rc != '0'
