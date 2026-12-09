@@ -7,10 +7,14 @@
 #   비공개 저장소 토큰(Secrets: PRIVATE_REPO_TOKEN)이 없으면 상태는 임시 폴더에만 두고(연속 실패 감지 꺼짐) 공지 수집만 한다.
 # - 운영 알림(B-17): Secrets TELEGRAM_BOT_TOKEN + 채널 번호(TELEGRAM_CHAT_ID 또는 비공개 상태의 telegram.json)가 있으면
 #   [주의]는 즉시, [정보]는 하루 1번 묶음으로 운영 채널에 보낸다(tools/notify.py, telegram.yml로 연결·시험).
+# - 예비 예약(2026-12-09): GitHub 예약이 12/08 하루 통째로 빠지고(04:20 → 15:27 시작) 12/09에도 09시까지 시작하지 않아
+#   06:20·08:20 KST에 예비 예약을 둔다. guard 작업이 그날(KST) 이미 성공했거나 돌고 있는 수집이 있으면 건너뛴다(중복 실행 0).
 name: crawl
 on:
   schedule:
-    - cron: "20 19 * * *"
+    - cron: "20 19 * * *"   # 04:20 KST 기본
+    - cron: "20 21 * * *"   # 06:20 KST 예비
+    - cron: "20 23 * * *"   # 08:20 KST 예비
   workflow_dispatch:
     inputs:
       only:
@@ -19,11 +23,31 @@ on:
         default: ""
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: crawl
   cancel-in-progress: false
 jobs:
+  guard:
+    # 예약 실행만 검사한다(수동 실행은 항상 돈다). 오늘(KST) 이 워크플로가 이미 성공했으면 skip=true.
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.chk.outputs.skip }}
+    steps:
+      - id: chk
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" != "schedule" ]; then echo "skip=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          SINCE=$(date -u -d "$(TZ=Asia/Seoul date +%Y-%m-%d) 00:00 +0900" +%Y-%m-%dT%H:%M:%SZ)
+          N=$(gh api "repos/${{ github.repository }}/actions/workflows/crawl.yml/runs?created=%3E%3D${SINCE}&per_page=50" \
+            --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }}) | select(.conclusion == \"success\")] | length")
+          echo "오늘(KST) 이미 성공한 수집: ${N}회"
+          if [ "${N:-0}" -gt 0 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
   crawl:
+    needs: guard
+    if: needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
