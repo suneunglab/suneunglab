@@ -15,6 +15,8 @@ def main():
     assert kice.detect("2028학년도 대학수학능력시험 시행 기본계획 발표") == ("policy", "plan")
     assert kice.detect("2028학년도 대학수학능력시험 시행세부계획 공고") == ("policy", "plan")
     assert kice.detect("2029학년도 대학수학능력시험 시행일 안내") == ("schedule", "exam_date")
+    assert kice.detect("2028학년도 수능은 2027년 11월 18일(목)에 시행") == ("schedule", "exam_date")   # B-30
+    assert kice.detect("2028학년도 대학수학능력시험 6월 모의평가 6월 4일 시행") == ("mock", "mock")
     assert kice.detect("2027학년도 대학수학능력시험 채점 결과 발표") == ("schedule", "score")
     assert kice.detect("2027학년도 수능 채점 결과") == ("result", "score")
     assert kice.detect("2028학년도 6월 모의평가 시행 안내") == ("mock", "mock")

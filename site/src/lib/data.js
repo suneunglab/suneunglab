@@ -27,12 +27,16 @@ export const GRADE_CUTS = read('grade_cuts');
 export const ASSESSMENT = read('assessment');   // S5 영역별 평가 요소(B-12)
 export const EXAM_DAY = read('exam_day');       // S7 시험 당일 안내(B-12)
 export const SCHEDULES = read('schedules');     // T6 시험 캘린더(B-13)
-export const STANDARDS = read('standards');     // 성취기준 코드 → 슬러그(B-13, tools/gen_standards.py가 만듦)
+export const STANDARDS = read('standards');
+export const EXAM_CHANGES = read('exam_changes') ?? [];   // S3 자동 변경 이력(B-30, tools/exam_date_confirm.py)     // 성취기준 코드 → 슬러그(B-13, tools/gen_standards.py가 만듦)
 
 // 최소 검사 — 형식이 어긋나면 빌드를 멈춘다(08 스키마 검증 취지)
 for (const e of EXAM_YEAR_ROWS) {
   if (!['확정', '예상'].includes(e.status)) throw new Error(`exam_years ${e.year}: status는 확정/예상만`);
   if (e.status === '확정' && !(e.source && e.result_date)) throw new Error(`exam_years ${e.year}: 확정이면 source·result_date 필수`);
+}
+for (const c of EXAM_CHANGES) {
+  if (!(c.date && c.year && c.item && c.after && c.url)) throw new Error('exam_changes: date·year·item·after·url 필수');
 }
 for (const a of ASSESSMENT.areas) {
   if (!(a.area && a.behavior?.length && a.content?.length)) throw new Error(`assessment ${a.id}: area·content·behavior 필수`);

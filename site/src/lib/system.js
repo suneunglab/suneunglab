@@ -1,7 +1,7 @@
 // 수능 제도 페이지(S1·S3·S4)와 공지(N1)가 쓰는 사실 데이터 — 한 곳에서 읽는다(03 화면설계 5절).
 // 근거: 03_참고자료 수능_공식자료_정리_2028.md(2026-10-23, 평가원 수험자료 A~M)·프로젝트_현황 2절, 교육부 보도자료(아래 SRC).
 // 2026-11-19 B-07(계획서 55행, 11/20 과업 앞당김). 2026-11-23 B-12: 학년도 상세 S2·S5~S7 도우미(파일 끝). 2026-11-20 B-09: 시험일·체제는 저장소 data/*.yaml에서 읽는다(아래 SRC·CHANGES·LINKS·ANNUAL은 페이지 문안이라 여기 둔다).
-import { EXAM_YEAR_ROWS, EXAM_SYSTEM_ROWS, GRADE_CUTS } from './data.js';
+import { EXAM_YEAR_ROWS, EXAM_SYSTEM_ROWS, GRADE_CUTS, EXAM_CHANGES } from './data.js';
 
 // 표기: status '확정' = 교육부·평가원·대교협 발표가 있음, '예상'·'추정' = 발표 전(지침 4 '미확정/추정').
 
@@ -24,8 +24,8 @@ export const EXAM_YEARS = EXAM_YEAR_ROWS.map((e) => ({
 }));
 export const FORMAT_2028 = EXAM_SYSTEM_ROWS.find((x) => x.id === '2028').areas;
 
-// 변경 이력(S3) — 최신순. 발표일·바뀐 항목·이전→새 값·원문.
-export const CHANGES = [
+// 변경 이력(S3) — 최신순. 발표일·바뀐 항목·이전→새 값·원문. 사람이 쓴 줄(아래) + 자동 확정 줄(data/exam_changes.yaml, B-30)을 합친다.
+const MANUAL_CHANGES = [
   { date: '2026-08-18', year: 2029, item: '시험일·성적 통지일 발표', before: '미정', after: '2028-11-16(목) · 성적 2028-12-08(금), 2028 체제 그대로', src: 'moe2029' },
   { date: '2026-08-25', year: 2028, item: '시험시간표 안내', before: '탐구 2과목 연속(4교시 107분)', after: '한국사 → 사회 → 과학 각각 따로(4교시 140분), 제2외국어/한문 17:35~18:05', src: 'kiceTime' },
   { date: '2026-04-30', year: 2028, item: '대입 전형 일정', before: '미정', after: '수시 원서 2027-09-20~23, 정시 원서 2028-01-03~06', src: 'kcue2028' },
@@ -33,6 +33,11 @@ export const CHANGES = [
   { date: '2025-04-16', year: 2028, item: '하반기 모의평가 시기', before: '9월', after: '8월 말(날짜는 미정)', src: 'kcueBasic' },
   { date: '2025-01-21', year: 2028, item: '시험·점수 체제', before: '국어·수학 선택과목, 탐구 17과목 중 선택(20문항 30분)', after: '선택과목 폐지, 통합사회·통합과학 공통(25문항 40분), 제2외국어/한문 20문항 30분', src: 'moe2028sys' },
 ];
+EXAM_CHANGES.forEach((c, i) => { SRC[`auto${i}`] = { org: c.org || '교육부', date: c.date, title: c.title || `${c.year}학년도 수능 시행일 발표`, url: c.url }; });
+export const CHANGES = [
+  ...EXAM_CHANGES.map((c, i) => ({ date: c.date, year: c.year, item: c.item, before: c.before || '예상', after: c.after, src: `auto${i}` })),
+  ...MANUAL_CHANGES,
+].sort((a, b) => b.date.localeCompare(a.date));
 
 // 기관 바로가기(S4 ①) — 자동 수집하지 않는 곳 포함(결정 16)
 export const LINKS = [

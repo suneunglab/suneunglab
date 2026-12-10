@@ -79,6 +79,9 @@ jobs:
           echo "rc=$?" >> "$GITHUB_OUTPUT"
           echo "state=$STATE" >> "$GITHUB_OUTPUT"
           cat "$STATE/alerts.txt" 2>/dev/null || true
+      - name: 시험일 발표 자동 확정(E-6, B-30 — 제목·본문 날짜가 같을 때만)
+        if: always()
+        run: python tools/exam_date_confirm.py --signals "${{ steps.run.outputs.state }}/kice_signals.json" --data data --state "${{ steps.run.outputs.state }}" --apply || echo "::warning::시험일 확정 단계 실패(수집 결과에는 영향 없음)"
       - name: 운영 알림 발송(텔레그램, B-17 — 토큰이 없으면 건너뜀)
         if: always()
         env:
@@ -88,14 +91,14 @@ jobs:
       - name: 운영자 상태 보고서(B-26 — 비공개 저장소 ops/status.md, 토큰이 있을 때만)
         if: always() && env.HAS_STATE_TOKEN == 'true'
         run: python tools/ops_status.py --private "$GITHUB_WORKSPACE/_private" || echo "::warning::운영자 상태 보고서 실패(수집 결과에는 영향 없음)"
-      - name: 공개 결과 커밋(data/notices만)
+      - name: 공개 결과 커밋(data/notices·시험일 확정 파일만)
         run: |
           git config user.name "suneunglab-bot"
           git config user.email "suneunglab@users.noreply.github.com"
-          git add data/notices
+          git add data/notices data/exam_years.yaml data/exam_changes.yaml
           if git diff --cached --quiet; then echo "새 공지 없음"; else
             python tools/precommit_check.py $(git diff --cached --name-only)
-            git commit -m "data: 기관 공지 수집 $(date +%F)"
+            git commit -m "data: 기관 공지 수집·시험일 확정 점검 $(date +%F)"
             git pull --rebase -q && git push
           fi
       - name: 비공개 상태 커밋

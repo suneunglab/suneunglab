@@ -6,6 +6,7 @@ import re
 EXAM = re.compile(r"대학수학능력시험|수능")
 PLAN = re.compile(r"시행\s?기본\s?계획|시행\s?세부\s?계획")
 DATE = re.compile(r"시행일|시험일|시행\s?일자")
+DATE_IN_TITLE = re.compile(r"\d{1,2}\s*월\s*\d{1,2}\s*일.{0,12}시행")   # 예: '2028학년도 수능은 2027년 11월 18일(목)에 시행'(B-30, 12/10)
 SCORE = re.compile(r"채점\s?결과|성적\s?통지")
 MOCK = re.compile(r"모의평가")
 SCHEDULE_WORDS = ("일정", "접수", "원서", "마감", "발표", "시험일", "시간표", "통지")
@@ -15,7 +16,7 @@ def detect(title):
     """→ (분류 보정 또는 None, 신호 종류 또는 None). 순서: 시행계획 > 시험일 > 채점·성적 > 모의평가."""
     if EXAM.search(title) and PLAN.search(title):
         return "policy", "plan"
-    if EXAM.search(title) and DATE.search(title):
+    if EXAM.search(title) and (DATE.search(title) or (DATE_IN_TITLE.search(title) and not MOCK.search(title))):
         return "schedule", "exam_date"            # 04 11절 E-6: 제목·본문 날짜 일치 시 자동 확정(E1) — 확정 처리는 생성·게시 쪽
     if SCORE.search(title):
         return ("schedule" if any(w in title for w in SCHEDULE_WORDS) else "result"), "score"
