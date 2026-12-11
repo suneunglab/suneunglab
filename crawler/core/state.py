@@ -5,9 +5,19 @@ import json, os
 STREAK_DAYS = 3   # 같은 대상 3일 연속 이상이면 [주의](07 4절 — 긴급은 게시 0건·저작권 신고만)
 
 
+def _in_separate_repo(a, b):
+    """a가 b(공개 저장소) 안이지만, 그 사이에 별도 git 저장소(.git)가 있으면 True — Actions의 _private 체크아웃(2026-12-11)."""
+    d = a
+    while d != b and d.startswith(b + os.sep):
+        if os.path.exists(os.path.join(d, ".git")):
+            return True
+        d = os.path.dirname(d)
+    return False
+
+
 def guard_private(state_dir, public_root):
     a, b = os.path.realpath(state_dir), os.path.realpath(public_root)
-    if a == b or a.startswith(b + os.sep):
+    if (a == b or a.startswith(b + os.sep)) and not _in_separate_repo(a, b):
         raise SystemExit(f"상태 폴더가 공개 저장소 안에 있습니다: {state_dir} — 비공개 저장소 경로를 주세요(08 4절)")
 
 

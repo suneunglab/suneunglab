@@ -95,6 +95,14 @@ def main():
         state.guard_private(os.path.join(REPO, "data", "state"), REPO); raise AssertionError("공개 저장소 안 상태 폴더가 통과됨")
     except SystemExit:
         pass
+    # 공개 작업 폴더 아래라도 별도 git 저장소(_private) 안이면 허용
+    import shutil as _sh
+    _p = os.path.join(REPO, "_private_t")
+    try:
+        os.makedirs(os.path.join(_p, ".git"), exist_ok=True); os.makedirs(os.path.join(_p, "crawler-state"), exist_ok=True)
+        state.guard_private(os.path.join(_p, "crawler-state"), REPO)
+    finally:
+        _sh.rmtree(_p, ignore_errors=True)
     # 운영 설정 8곳: org_id·board_id가 스키마 형식에 맞는지
     import re
     cfg = yaml.safe_load(open(os.path.join(ROOT, "sources.yaml"), encoding="utf-8"))
