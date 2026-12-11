@@ -30,6 +30,7 @@ with tempfile.TemporaryDirectory() as d:
     s = S(); assert notify.main(["--alerts", os.path.join(d, "없음.txt"), "--state", d], s) == 0 and not s.posts
     upd = {"result": [{"channel_post": {"chat": {"id": -100999, "type": "channel"}}}, {"message": {"chat": {"id": 5, "type": "private"}}}]}
     assert telegram_setup.find(upd) == [-100999]
+    assert telegram_setup.find({'result': [{'update_id': 1, 'message': {'chat': {'id': 5, 'type': 'private'}, 'forward_origin': {'type': 'channel', 'chat': {'id': -100777, 'type': 'channel'}}}}]}) == [-100777]   # 전달 방식
     s = S(body=upd); assert telegram_setup.main(["--state", d], s) == 0 and json.load(open(os.path.join(d, "telegram.json")))["chat_id"] == -100999 and not s.posts
     s = S(body=upd); assert telegram_setup.main([], s) == 0 and len(s.posts) == 1      # 상태 폴더 없으면 채널에 안내
     s = S(body={"result": []}); assert telegram_setup.main([], s) == 1

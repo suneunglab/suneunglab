@@ -11,8 +11,11 @@ def find(updates):
     seen = []
     for u in updates.get("result", []):
         ch = (u.get("channel_post") or u.get("my_chat_member") or {}).get("chat") or {}
-        if ch.get("type") == "channel" and ch.get("id") not in seen:
-            seen.append(ch.get("id"))
+        m = u.get("message") or {}   # 대안(2026-12-11): 채널 글을 봇 1:1 대화로 '전달'하면 원래 채널 정보가 붙어 온다
+        fwd = (m.get("forward_origin") or {}).get("chat") or m.get("forward_from_chat") or {}
+        for c in (ch, fwd):
+            if c.get("type") == "channel" and c.get("id") not in seen:
+                seen.append(c.get("id"))
     return seen
 
 
@@ -30,7 +33,7 @@ def main(argv=None, session=requests):
         print(f"setup: 진단 실패 {type(e).__name__}")
     # allowed_updates를 명시(채널 글·봇 권한 변경) — 2026-12-11 첫 실행 0개 진단
     r = session.get(f"https://api.telegram.org/bot{token}/getUpdates",
-                    params={"allowed_updates": json.dumps(["channel_post", "my_chat_member"])}, timeout=20)
+                    params={"allowed_updates": json.dumps(["channel_post", "my_chat_member", "message"])}, timeout=20)
     if r.status_code != 200:
         print(f"setup: getUpdates HTTP {r.status_code}"); return 1
     data = r.json()
