@@ -16,12 +16,12 @@ const cards = slots.map((s) => {
   return { ...s, day, real, titles };
 });
 const active = cards.filter((c) => c.active);
-const demo = active.some((c) => !c.real);
+const demo = active.some((c) => !c.real && c.phase !== '정시');
 // ① D-day 띠: 제공 코호트의 수능만, 시험 다음 날부터 빠진다(R11, 결정 9)
 const band = bandOn(TODAY); // 2026-11-22 B-11: calendar.js bandCohorts
 // ③ 오늘의 개념 한 줄: 트랙마다 요일별로 과목을 돌린다(P3-3)
 const wd = new Date(`${TODAY}T00:00:00Z`).getUTCDay();
-const lines = active.map((c, i) => {
+const lines = active.filter((c) => c.phase !== '정시').map((c, i) => {   // B-31: 정시 모드 코호트는 개념 한 줄 없음
   const [k, n] = SUBJECTS[(wd + i) % SUBJECTS.length];
   const text = c.real ? (c.day[k]?.concept?.summary ?? '') : `${DEMO_TITLES[c.grade][k]}(예시 — 실제 한 줄 요약은 생성 콘텐츠 연결 뒤 표시)`;
   return { tag: `고${c.grade} · ${n}`, text };
@@ -40,9 +40,12 @@ const schedule = upcoming(TODAY, 3);
       ? (
         <section class="card">
           <h3>{c.label}</h3>
-          <p class="muted">{TRACK_INFO[c.grade].level} — 오늘 6과목</p>
-          <ul>{c.titles.map(([n, t]) => <li>{n}: {t}</li>)}</ul>
-          <a class="btn" href={`/g${c.grade}/${c.cohort}/${TODAY}/`}>오늘의 학습 →</a>
+          {c.phase === '정시'
+            ? <><p class="muted">정시 모드 — 수능이 끝나 2월 28일까지 정시 일정·대학 공지를 모아 보여 줍니다.</p>
+                <a class="btn" href={`/g${c.grade}/${c.cohort}/`}>정시 안내 →</a></>
+            : <><p class="muted">{TRACK_INFO[c.grade].level} — 오늘 6과목</p>
+                <ul>{c.titles.map(([n, t]) => <li>{n}: {t}</li>)}</ul>
+                <a class="btn" href={`/g${c.grade}/${c.cohort}/${TODAY}/`}>오늘의 학습 →</a></>}
           <a class="more" href={c.href}>트랙 안내</a>
         </section>
       )

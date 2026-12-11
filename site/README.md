@@ -85,3 +85,5 @@ DATA_DIR=<YAML 폴더> npm run build   # 콘텐츠 넣어 빌드
 
 **B-27(2026-12-08, 계획서 89행 앞당김)**: ① 트랙 RSS `/g1/feed.xml`·`/g2/feed.xml`·`/g3/feed.xml`(`src/pages/[track]/feed.xml.js` — 트랙 슬롯 기준, 그 슬롯의 오늘 코호트가 게시한 최근 20일, 항목은 링크·과목 목록만) ② `robots.txt`(`/search/`만 막음, Sitemap 줄) ③ `sitemap.xml`(`tools/postbuild.mjs` — 빌드 결과에서 페이지 noindex `data-page-noindex`를 뺀 색인 페이지만) ④ 검색 Pagefind 1.6.0(색인 = 학습 T3·개념 지도·수능 제도, `Base.astro`의 `data-pagefind-body`, 공지 제외). 게시 콘텐츠가 없는 날 페이지(시안·준비 중)는 noindex. 점검: 내부 깨진 링크 0(RSS 3개 해소), 100화면 가로 넘침·대비 미달 0, 접근성 304회 로드 문제 0(검색 지우기 단추 11.2px → 14px 고침).
 
+**B-31(2026-12-11, 계획서 89행 12/24 몫 앞당김)**: 고3 정시 모드 화면(04 11-1 E-4·E-5, 03 3절). 수능 다음 날~2/28 그 코호트의 트랙 첫 화면 `/g3/`·코호트 첫 화면 `/g3/{코호트}/`·그날 페이지는 오늘의 학습 대신 `src/components/RegularMode.astro` — ① 정시까지 일정(`data/schedules.yaml`의 성적·수시·정시, 확정/추정·원문) ② 수능일 이후 정시·결과·대학 입학처 공지(`src/lib/notices.js`가 `data/notices/**/*.jsonl`을 읽음, 제목·기관·날짜·원문 링크만). 홈 카드는 '정시 안내'로 바뀌고 개념 한 줄에서 빠진다. 점검용 `SITE_TODAY=YYYY-MM-DD`(기준일 바꿔 빌드, 04 11-3 리허설)·`NOTICES_DIR`. 리허설(SITE_TODAY=2027-11-25 + 가짜 공지): 42쪽 깨진 링크 0, 100화면 가로 넘침·대비 미달 0, 접근성 문제 0. 오늘 날짜 빌드는 공백 외 출력 동일.
+

@@ -1,8 +1,10 @@
 ---
 // 코호트 첫 화면 `/g3/2028/`(T2) — 03 화면설계 2절: 머리글 + 이 코호트의 시험일·D-day, 오늘의 학습, 최근 7일, 바로가기, 구독.
+// 2026-11-18 B-06. 2026-12-11 B-31: 고3 정시 모드(E-4)면 오늘의 학습 단추·최근 7일 대신 정시 요약.
 // 2026-11-18 B-06. 2026-11-24 B-13: 최근 7일 = 게시 콘텐츠(content/lessons/…)에서 날짜마다 6과목 제목. 게시된 날이 하나도 없을 때만 오늘 줄에 예시 제목(demo.js).
 import Base from '../../../layouts/Base.astro';
-import { kstToday, tracksOn, TRACK_INFO, addDays } from '../../../lib/tracks.js';
+import { kstToday, tracksOn, TRACK_INFO, addDays, isRegular } from '../../../lib/tracks.js';
+import RegularMode from '../../../components/RegularMode.astro';
 import { loadLesson, listLessons, SUBJECTS, weekday } from '../../../lib/content.js';
 import { gradeOf } from '../../../lib/calendar.js';
 import DDay from '../../../components/DDay.astro';
@@ -30,13 +32,16 @@ const recent = Array.from({ length: 7 }, (_, i) => addDays(TODAY, -i)).map((d) =
   };
 });
 const base = `/${track}/${cohort}`;
+const regular = isRegular(cohort, TODAY);
 ---
 <Base title={`${t.label} 코호트`}>
   <h1>{t.label}</h1>
   <p class="muted">범위: {info.scope}<br>난이도: {info.level} · 과목당 {info.count}문항</p>
   <p class="head-line"><DDay cohort={t.cohort} from={TODAY} form="long" /></p>
-  <p><a class="btn big" href={`${base}/${TODAY}/`}>오늘의 학습({TODAY}) →</a></p>
+  {regular && <RegularMode cohort={cohort} date={TODAY} />}
+  {!regular && <p><a class="btn big" href={`${base}/${TODAY}/`}>오늘의 학습({TODAY}) →</a></p>}
 
+  {!regular && <>
   <h2>최근 7일</h2>
   {!real && <p class="demo" role="note">오늘 제목은 화면 확인용 예시입니다. 지난 날짜는 매일 게시를 시작한 뒤부터 채워집니다.</p>}
   <ul class="list recent">
@@ -47,6 +52,7 @@ const base = `/${track}/${cohort}`;
       </li>
     ))}
   </ul>
+  </>}
 
   <h2>바로가기</h2>
   <ul class="shortcuts">

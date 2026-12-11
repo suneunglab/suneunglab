@@ -6,7 +6,8 @@
 // 2026-12-08 B-27: 게시 콘텐츠가 없는 날(시안·준비 중)은 noindex — 사이트맵·검색 색인에서 빠진다(얇은 페이지 금지, 02 5절).
 import Base from '../../../../layouts/Base.astro';
 import { loadLesson, listLessons, uniq, figureHtml, SUBJECTS, BEHAVIOR, rich, svg, choiceMark, dots, weekday } from '../../../../lib/content.js';
-import { kstToday, tracksOn } from '../../../../lib/tracks.js';
+import { kstToday, tracksOn, isRegular } from '../../../../lib/tracks.js';
+import RegularMode from '../../../../components/RegularMode.astro';
 import { gradeOf } from '../../../../lib/calendar.js';
 import DDay from '../../../../components/DDay.astro';
 export function getStaticPaths() {
@@ -28,6 +29,8 @@ export function getStaticPaths() {
 const { track, cohort, date: DATE } = Astro.params; const { label } = Astro.props;
 const { day, doc } = loadLesson(cohort, track, DATE);
 const avail = SUBJECTS.filter(([k]) => day[k]);
+// B-31: 정시 모드인 날(고3, 수능 다음 날~2/28)에 게시분이 없으면 '준비 중' 대신 정시 요약
+const regular = avail.length === 0 && track === 'g3' && isRegular(cohort, DATE);
 // 전날·다음날 = 같은 코호트에서 게시된 바로 앞·뒤 날짜(없으면 비활성, U5)
 const dates = listLessons(cohort).map((d) => d.date);
 const prevD = dates.filter((d) => d < DATE).at(-1);
@@ -37,9 +40,10 @@ const badgeText = doc?.badge === '사람 검수' ? `사람 검수(${String(doc.r
 ---
 <Base title={`${label} ${DATE} 오늘의 학습`} noindex={!doc}>
   <p class="head-line">{label} | {DATE}({weekday(DATE)}) | <DDay cohort={cohort} from={DATE} form="page" /></p>
-  <h1>오늘의 학습 — 6과목 개념과 문제</h1>
+  <h1>{regular ? '정시 안내 — 일정과 대학·기관 공지' : '오늘의 학습 — 6과목 개념과 문제'}</h1>
   <div class="datenav">{prevD ? <a href={hrefOf(prevD)} rel="prev">◀ 전날</a> : <span>◀ 전날</span>}<a href={`/g${gradeOf(Number(cohort), kstToday())}/${cohort}/archive/`}>아카이브</a>{nextD ? <a href={hrefOf(nextD)} rel="next">다음날 ▶</a> : <span>다음날 ▶</span>}</div>
-  {avail.length === 0 && <p class="empty">오늘 학습을 준비하고 있습니다. 매일 아침 게시하며, 생성이 늦어지면 07:00·09:00에 다시 시도합니다.</p>}
+  {regular && <RegularMode cohort={cohort} date={DATE} />}
+  {avail.length === 0 && !regular && <p class="empty">오늘 학습을 준비하고 있습니다. 매일 아침 게시하며, 생성이 늦어지면 07:00·09:00에 다시 시도합니다.</p>}
   {avail.length > 0 && <nav class="tabs" aria-label="과목">{avail.map(([k, n]) => <a href={`#${k}`}>{n}</a>)}</nav>}
   {avail.map(([k, n], si) => {
     const d = day[k]; const c = d.concept;

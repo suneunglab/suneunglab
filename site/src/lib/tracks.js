@@ -7,7 +7,17 @@
 import { COHORT_ROWS, EXAM_YEAR_ROWS } from './data.js';
 import * as cal from './calendar.js';
 
-export { kstToday, schoolYear } from './calendar.js';
+export { schoolYear } from './calendar.js';
+
+// 기준일 = 빌드한 날(KST). 점검용으로 SITE_TODAY=YYYY-MM-DD를 주면 그날로 빌드한다(B-31 정시 모드 리허설 — 04 11-3절 '날짜를 바꿔 실행').
+export function kstToday() {
+  const o = process.env.SITE_TODAY;
+  if (o) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(o)) throw new Error(`SITE_TODAY 형식 오류: ${o}`);
+    return o;
+  }
+  return cal.kstToday();
+}
 
 // 제공하는 첫 코호트 — data/cohorts.yaml에서 읽는다(현재 2028)
 export const FIRST_COHORT = Math.min(...COHORT_ROWS.map((c) => c.id));
@@ -30,6 +40,9 @@ export function slotsOn(date) {
 
 // 그날 제공하는 트랙 목록(고1 → 고3). phase: 학습 | 정시(수능 다음 날~2/28, E-4)
 export const tracksOn = (date) => slotsOn(date).filter((s) => s.active);
+
+// 그날 그 코호트가 정시 모드인가(E-4·E-5: 고3, 수능 다음 날 ~ 2/28)
+export const isRegular = (cohort, date) => cal.phaseOf(Number(cohort), date, EXAM_YEAR_ROWS) === '정시';
 
 // 코호트의 수능 시험일 {year, date, status} — 확정/예상(관례 계산 포함)
 export const examFor = (cohort) => cal.examOf(cohort, EXAM_YEAR_ROWS);

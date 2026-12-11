@@ -27,8 +27,8 @@ export const GRADE_CUTS = read('grade_cuts');
 export const ASSESSMENT = read('assessment');   // S5 영역별 평가 요소(B-12)
 export const EXAM_DAY = read('exam_day');       // S7 시험 당일 안내(B-12)
 export const SCHEDULES = read('schedules');     // T6 시험 캘린더(B-13)
-export const STANDARDS = read('standards');
-export const EXAM_CHANGES = read('exam_changes') ?? [];   // S3 자동 변경 이력(B-30, tools/exam_date_confirm.py)     // 성취기준 코드 → 슬러그(B-13, tools/gen_standards.py가 만듦)
+export const STANDARDS = read('standards');     // 성취기준 코드 → 슬러그(B-13, tools/gen_standards.py가 만듦)
+export const EXAM_CHANGES = read('exam_changes') ?? [];   // S3 자동 변경 이력(B-30, tools/exam_date_confirm.py)
 
 // 최소 검사 — 형식이 어긋나면 빌드를 멈춘다(08 스키마 검증 취지)
 for (const e of EXAM_YEAR_ROWS) {
