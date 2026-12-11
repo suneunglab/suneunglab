@@ -21,6 +21,13 @@ def main(argv=None, session=requests):
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     if not token:
         print("setup: TELEGRAM_BOT_TOKEN 없음"); return 1
+    # 진단(2026-12-11): 봇 사용자 이름(공개 정보)·웹훅 설정 여부·대기 건수만 출력
+    try:
+        me = session.get(f"https://api.telegram.org/bot{token}/getMe", timeout=20).json().get("result", {})
+        wh = session.get(f"https://api.telegram.org/bot{token}/getWebhookInfo", timeout=20).json().get("result", {})
+        print(f"setup: 봇 @{me.get('username')}, 웹훅 {'있음' if wh.get('url') else '없음'}, 대기 {wh.get('pending_update_count')}")
+    except Exception as e:
+        print(f"setup: 진단 실패 {type(e).__name__}")
     # allowed_updates를 명시(채널 글·봇 권한 변경) — 2026-12-11 첫 실행 0개 진단
     r = session.get(f"https://api.telegram.org/bot{token}/getUpdates",
                     params={"allowed_updates": json.dumps(["channel_post", "my_chat_member"])}, timeout=20)
