@@ -49,7 +49,16 @@ def main():
         ops_status.main(["--private", os.path.join(ROOT, "x")]); raise AssertionError("공개 경로를 막지 못함")
     except SystemExit:
         pass
-    print("ALL PASS — 빈 저장소·크롤러 표·연속 3일 표시·7일 성공률·검수 대기·예비분 부족·생성 시각·X6 한 줄·공개 경로 거부")
+    # 공개 작업 폴더 아래라도 별도 git 저장소(Actions의 _private)면 허용
+    import shutil
+    sep = os.path.join(ROOT, "_private_test")
+    try:
+        os.makedirs(os.path.join(sep, ".git"), exist_ok=True)
+        ops_status.main(["--private", sep, "--today", "2027-01-25"])
+        assert os.path.exists(os.path.join(sep, "ops", "status.md"))
+    finally:
+        shutil.rmtree(sep, ignore_errors=True)
+    print("ALL PASS — 빈 저장소·크롤러 표·연속 3일 표시·7일 성공률·검수 대기·예비분 부족·생성 시각·X6 한 줄·공개 경로 거부·별도 저장소 허용")
 
 
 if __name__ == "__main__":

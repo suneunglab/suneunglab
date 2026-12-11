@@ -25,7 +25,9 @@ def _load(p, default):
 
 def guard(private):
     a, b = os.path.realpath(private), os.path.realpath(ROOT)
-    if a == b or a.startswith(b + os.sep):
+    # Actions에서는 비공개 저장소를 공개 작업 폴더 아래(_private)에 따로 받는다 — 그 폴더가 별도 git 저장소면 허용(2026-12-11 첫 실행에서 발견)
+    separate = a != b and os.path.isdir(os.path.join(a, ".git"))
+    if (a == b or a.startswith(b + os.sep)) and not separate:
         raise SystemExit("비공개 저장소 경로를 주세요 — 공개 저장소 안에는 운영자 상태를 쓰지 않습니다(08 4절)")
 
 
