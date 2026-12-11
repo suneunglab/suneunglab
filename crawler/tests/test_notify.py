@@ -12,7 +12,7 @@ class R:
 class S:
     def __init__(self, code=200, body=None): self.posts, self.code, self.body = [], code, body
     def post(self, url, data=None, timeout=0): self.posts.append((url, data)); return R(self.code)
-    def get(self, url, timeout=0): return R(200, self.body)
+    def get(self, url, timeout=0, params=None): return R(200, self.body)
 
 
 lines = ["[주의] 인천광역시교육청 학력평가자료: 3일 연속 zero_match — 확인 필요 (https://example.org/a)",

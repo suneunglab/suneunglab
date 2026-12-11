@@ -21,10 +21,15 @@ def main(argv=None, session=requests):
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     if not token:
         print("setup: TELEGRAM_BOT_TOKEN 없음"); return 1
-    r = session.get(f"https://api.telegram.org/bot{token}/getUpdates", timeout=20)
+    # allowed_updates를 명시(채널 글·봇 권한 변경) — 2026-12-11 첫 실행 0개 진단
+    r = session.get(f"https://api.telegram.org/bot{token}/getUpdates",
+                    params={"allowed_updates": json.dumps(["channel_post", "my_chat_member"])}, timeout=20)
     if r.status_code != 200:
         print(f"setup: getUpdates HTTP {r.status_code}"); return 1
-    ids = find(r.json())
+    data = r.json()
+    kinds = sorted({k for u in data.get("result", []) for k in u if k != "update_id"})
+    print(f"setup: 받은 업데이트 {len(data.get('result', []))}건, 종류 {kinds}")   # 건수·종류만(내용 미출력)
+    ids = find(data)
     print(f"setup: 찾은 채널 {len(ids)}개")
     if len(ids) != 1:
         print("setup: 채널이 1개가 아님 — 봇을 운영 채널 관리자로 넣고 채널에 글을 1개 올린 뒤 다시 실행"); return 1
