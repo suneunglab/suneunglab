@@ -18,13 +18,7 @@ export const DEMO_SCHEDULE = [
 ];
 
 // 최신 공지(03 1절 ④) — 2026-11-11 실험 3 확대 실측 결과에서 고른 메타데이터(제목·날짜·기관·원문 링크만, S1)
-export const DEMO_NOTICES = [
-  ['2026-10-26', '연세대학교', '일정', '2027학년도 수시모집 [국제인재, 기회균형, 체육인재] 2단계 면접대상자 발표', 'https://www2.yonsei.ac.kr/entrance/2027/susi/pass_1st_bdbhcc/pass.asp'],
-  ['2026-10-07', '연세대학교', '수시', '2027학년도 수시모집 논술전형 논술시험 고사장 안내', 'https://www2.yonsei.ac.kr/entrance/2027/susi/room_direction/room.asp'],
-  ['2026-09-17', '인천광역시교육청', '학력평가', '2026학년도 9월 고1,2 전국연합학력평가 성적 분석 및 통계 자료 활용 안내', 'https://www.ice.go.kr/ice/na/ntt/selectNttList.do?mi=10910&bbsId=1703'],
-  ['2026-09-01', '연세대학교', '일정', '2027학년도 수시모집 면접 일정 및 시간 안내', 'https://admission.yonsei.ac.kr/seoul/admission/html/rolling/notice.asp'],
-  ['2026-07-20', '인천광역시교육청', '학력평가', '2026학년도 7월 고3 전국연합학력평가 성적 분석 및 통계 자료 활용 안내', 'https://www.ice.go.kr/ice/na/ntt/selectNttList.do?mi=10910&bbsId=1703'],
-];
+// DEMO_NOTICES(예시 공지)는 2026-12-12 77행에서 실데이터(src/lib/notices.js)로 바뀌어 지웠다.
 
 // 다가오는 일정 3건: 오늘 이후(월만 있는 추정 일정은 그 달 말일까지 유효)
 export function upcoming(today, n = 3) {

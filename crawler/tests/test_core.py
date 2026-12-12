@@ -43,7 +43,8 @@ def main():
     work = tempfile.mkdtemp(); sp = os.path.join(work, "s.yaml"); yaml.safe_dump(src, open(sp, "w"), allow_unicode=True)
     notices, st_dir = os.path.join(work, "pub", "data", "notices"), os.path.join(work, "private", "crawler-state")
     os.makedirs(st_dir)
-    a = R.args(["--sources", sp, "--notices", notices, "--state", st_dir, "--no-sleep", "--no-retry"])
+    meta = os.path.join(d, "crawl_meta.json")
+    a = R.args(["--sources", sp, "--notices", notices, "--state", st_dir, "--no-sleep", "--no-retry", "--meta", meta])
     day = lambda n, h=5: dt.datetime(2026, 12, n, h, 0, tzinfo=KST)
 
     # 1일차
@@ -79,6 +80,9 @@ def main():
     assert st["new"] == 0 and st["changed"] == 1 and st["total_saved"] == 4, st
     m = {i["title"]: i for i in read_all(notices)}["2028학년도 수시모집 원서접수 안내(일정 변경)"]
     assert m["first_seen"].startswith("2026-12-01") and m["last_seen"].startswith("2026-12-02")
+    assert m.get("revised_at", "").startswith("2026-12-02")   # '수정됨' 배지(77행)
+    mt = json.load(open(meta, encoding="utf-8"))
+    assert set(mt) == {"last_run", "sources", "need_check"} and mt["last_run"].startswith("2026-12-02") and mt["need_check"] >= 1, mt   # 공개 상태 줄: 수만(이름 없음)
 
     # 3일차: 이상 3곳이 3일 연속 → [주의] 3건, 종료 코드 1. [긴급]은 크롤러가 내지 않음
     rc = R.run(a, day(3)); msgs = open(os.path.join(st_dir, "alerts.txt"), encoding="utf-8").read().splitlines()

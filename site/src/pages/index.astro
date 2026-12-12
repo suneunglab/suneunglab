@@ -5,7 +5,8 @@ import Base from '../layouts/Base.astro';
 import { loadDay, SUBJECTS } from '../lib/content.js';
 import { kstToday, slotsOn, TRACK_INFO, bandOn } from '../lib/tracks.js';
 import DDay from '../components/DDay.astro';
-import { DEMO_TITLES, DEMO_NOTICES, upcoming } from '../lib/demo.js';
+import { DEMO_TITLES, upcoming } from '../lib/demo.js';
+import { loadNotices, CAT_LABEL, isNew } from '../lib/notices.js';   // 최신 공지 = 수집 실데이터(77행)
 
 const TODAY = kstToday();
 const slots = slotsOn(TODAY);
@@ -16,6 +17,7 @@ const cards = slots.map((s) => {
   return { ...s, day, real, titles };
 });
 const active = cards.filter((c) => c.active);
+const latest = loadNotices().slice(0, 5);
 const demo = active.some((c) => !c.real && c.phase !== '정시');
 // ① D-day 띠: 제공 코호트의 수능만, 시험 다음 날부터 빠진다(R11, 결정 9)
 const band = bandOn(TODAY); // 2026-11-22 B-11: calendar.js bandCohorts
@@ -61,7 +63,9 @@ const schedule = upcoming(TODAY, 3);
   {lines.map((l) => <p><span class="tag">{l.tag}</span>{l.text}</p>)}
 
   <h2>최신 공지</h2>
-  <ul class="list">{DEMO_NOTICES.map(([d, org, c, t, u]) => <li><span class="tag">{c}</span><a href={u} rel="nofollow noopener" target="_blank">{t}</a><br><span class="muted">{d} · {org}</span></li>)}</ul>
+  {latest.length === 0 ? <p class="muted">아직 모은 공지가 없습니다.</p> : (
+    <ul class="list">{latest.map((n) => <li><span class="tag">{CAT_LABEL[n.category] ?? n.category}</span>{isNew(n, TODAY) && <span class="tag new">새 글</span>}<a href={n.url} rel="nofollow noopener" target="_blank">{n.title}</a><br><span class="muted">{n.posted} · {n.org}</span></li>)}</ul>
+  )}
   <p class="muted">요약은 참고용입니다. 반드시 원문을 확인하세요. <a href="/notices/">전체 →</a></p>
 
   <h2>다가오는 일정</h2>

@@ -95,6 +95,7 @@ button.copy { font: inherit; font-size: var(--fs-sm); color: var(--link); backgr
 .card .sub { margin: 10px 0 4px; font-size: var(--fs-sm); font-weight: 700; color: var(--muted); }
 .chips { display: flex; flex-wrap: wrap; gap: 6px 0; margin: 4px 0; }
 .chips .tag { color: var(--ink); }
+.tag.new { color: var(--ink); font-weight: 700; border-color: var(--ink); }   /* 공지 '새 글'(77행) */
 .principles li, .check li { margin: 6px 0; font-size: var(--fs-body); }
 .check { list-style: none; padding-left: 0; }
 .check li { padding-left: 1.6em; position: relative; }

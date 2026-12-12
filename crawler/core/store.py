@@ -33,7 +33,8 @@ class NoticeStore:
         if o is None:
             self.items[it["id"]] = it; return "new"
         if o["content_hash"] != it["content_hash"]:
-            self.items[it["id"]] = dict(it, first_seen=o["first_seen"]); return "changed"
+            # 제목·게시일이 바뀐 글: first_seen 유지 + revised_at(화면 '수정됨' 배지, 03 6절 3 — 2026-12-12 77행)
+            self.items[it["id"]] = dict(it, first_seen=o["first_seen"], revised_at=it["last_seen"]); return "changed"
         o["last_seen"] = it["last_seen"]; return "same"
 
     def save(self):

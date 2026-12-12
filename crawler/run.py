@@ -87,6 +87,11 @@ def run(a, now=None):
         f.write("\n".join(msgs) + ("\n" if msgs else ""))
     with open(os.path.join(a.state, "crawl_status.json"), "w", encoding="utf-8") as f:
         json.dump(st_all, f, ensure_ascii=False, indent=2)
+    if a.meta and not a.only:
+        bad = sum(1 for x in st_all["sources"] if not x.get("fallback_of") and x["result"] != "ok")
+        total = sum(1 for x in st_all["sources"] if not x.get("fallback_of"))
+        with open(a.meta, "w", encoding="utf-8") as f:
+            json.dump({"last_run": now_iso, "sources": total, "need_check": bad}, f, ensure_ascii=False, indent=1); f.write("\n")
     print(json.dumps({k: st_all[k] for k in ("run_at", "new", "changed", "same", "dup", "total_saved", "kice_signals")}, ensure_ascii=False))
     for x in st_all["sources"]:
         print(f'{x["id"]:12} {x["result"]:15} items={x.get("items")} robots={x.get("robots")} mode={x.get("mode")} ms={x.get("ms")}' + (f' long_title={x["long_title"]}' if x.get("long_title") else ""))
@@ -98,6 +103,7 @@ def args(argv=None):
     ap.add_argument("--sources", default=os.path.join(HERE, "sources.yaml"))
     ap.add_argument("--notices", default=os.path.join(REPO, "data", "notices"))
     ap.add_argument("--state", required=True, help="비공개 저장소 안 상태 폴더")
+    ap.add_argument("--meta", help="공개 수집 상태 줄(data/crawl_meta.json): 마지막 수집 시각·대상 수·점검 필요 수만(이름은 비공개, 03 6절 4)")
     ap.add_argument("--only"); ap.add_argument("--no-sleep", action="store_true"); ap.add_argument("--no-retry", action="store_true")
     return ap.parse_args(argv)
 

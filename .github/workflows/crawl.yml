@@ -75,7 +75,7 @@ jobs:
           mkdir -p "$STATE"
           ONLY=""; if [ -n "$ONLY_IN" ]; then ONLY="--only $ONLY_IN"; fi
           set +e
-          python crawler/run.py --notices data/notices --state "$STATE" $ONLY
+          python crawler/run.py --notices data/notices --state "$STATE" --meta data/crawl_meta.json $ONLY
           echo "rc=$?" >> "$GITHUB_OUTPUT"
           echo "state=$STATE" >> "$GITHUB_OUTPUT"
           cat "$STATE/alerts.txt" 2>/dev/null || true
@@ -95,7 +95,7 @@ jobs:
         run: |
           git config user.name "suneunglab-bot"
           git config user.email "suneunglab@users.noreply.github.com"
-          git add data/notices data/exam_years.yaml data/exam_changes.yaml
+          git add data/notices data/crawl_meta.json data/exam_years.yaml data/exam_changes.yaml
           if git diff --cached --quiet; then echo "새 공지 없음"; else
             python tools/precommit_check.py $(git diff --cached --name-only)
             git commit -m "data: 기관 공지 수집·시험일 확정 점검 $(date +%F)"
