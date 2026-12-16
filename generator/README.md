@@ -56,3 +56,7 @@
 - 6과목이 다 모이지 않으면(생성 실패·예비분 없음) 학습 파일은 `status: 보류`로만 쓰여 사이트에 나오지 않는다.
 - 시험: `python generator/tests/test_pipeline.py`(견본 수학 블록 — plan·게시 판정·과목 부족 보류·재생성→검수 대기·V-3 불일치→예비분 교체·V-5 겹침·경로 거부).
 - 남은 것(82~84행, Paul·Claude): 예약 작업 문구에 이 순서를 넣기, 비공개 저장소 체크아웃 위치·교과서 OCR 목록(--refs) 확정, 예비분 7일치 채우기, 커밋·배포·발송 연결.
+
+## 예약 작업 사전 점검 `preflight.py`(83행 리허설 준비, 2026-12-16 앞당김)
+- `python -m generator.preflight --date D --private 비공개저장소 [--refs 목록]` — 생성 없이 모듈·plan·프롬프트 파일·비공개 위치(공개 저장소 밖·git)·예비분 일수·비교 자료 목록만 점검. 출력은 항목·통과·건수만. 끝 코드 0/1.
+- 예약 문구(05_운영 초안) ① 준비 단계 뒤에 넣는다. 시험: `python generator/tests/test_preflight.py`.
